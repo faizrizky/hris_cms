@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
     "seed:halaman": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/update-pages.ts",
+    "reset:password": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/reset-password.ts",
     "seed:sigi": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sigi/seed.ts",
     "seed:fitur": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/add-features.ts",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
