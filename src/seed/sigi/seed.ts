@@ -14,9 +14,6 @@ import * as c from './content'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const context: RequestContext = { disableRevalidate: true, disableAudit: true }
-const EMAIL = 'halo@sigihr.tech'
-const PHONE = '085714371106'
-const WHATSAPP = '6285714371106'
 
 type Data = Record<string, unknown>
 
@@ -349,9 +346,13 @@ async function buildPages(payload: Payload) {
     cta('Enterprise', 'Butuh penawaran khusus atau paket Enterprise?', 'Diskusikan jumlah karyawan, volume rekrutmen, dan target diskon volume bersama tim kami.', 'Minta demo & penawaran', '/demo'),
   ]
 
+  const { contact } = await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })
+  const withOwnerEmail = (sections: unknown[]) =>
+    JSON.parse(JSON.stringify(sections).replaceAll('halo@sigihr.tech', contact?.email || 'halo@sigihr.tech'))
+
   const legal = (title: string, sections: unknown[]): Data[] => [
     { blockType: 'hero', variant: 'page', title, visual: { kind: 'shield', accessory: 'shield' } },
-    { blockType: 'textSections', sections },
+    { blockType: 'textSections', sections: withOwnerEmail(sections) },
   ]
 
   return [
@@ -399,7 +400,12 @@ async function updateGlobals(payload: Payload) {
       siteName: 'Sigi',
       siteDescription: 'Rekrutmen AI, Background Check sesuai UU PDP, HRIS, dan aplikasi karyawan dalam satu platform.',
       logo,
-      contact: { ...settings.contact, email: EMAIL, phone: PHONE, whatsappNumber: WHATSAPP, shortAddress: 'Jakarta & Bandung, Indonesia' },
+      // Email dan telepon yang sudah diisi pemilik tidak ditimpa.
+      contact: {
+        ...settings.contact,
+        whatsappNumber: settings.contact?.whatsappNumber || settings.contact?.phone?.replace(/^0/, '62'),
+      },
+      emailNotifications: { ...settings.emailNotifications, fromName: 'Sigi Website' },
     },
   })
   await payload.updateGlobal({
