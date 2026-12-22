@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useAdminText } from './useAdminText'
 
-/** HRIS HQ, Jakarta — where the map opens before a pin is set. */
+/** Sigi HQ, Jakarta — where the map opens before a pin is set. */
 const FALLBACK: [number, number] = [-6.2444, 106.8295]
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6

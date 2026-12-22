@@ -78,7 +78,7 @@ export function verifyCode(secret: string, code: string, lastUsedStep = -1): num
 }
 
 /** otpauth:// link the authenticator app reads from the QR code. */
-export function otpauthUrl(secret: string, account: string, issuer = 'HRIS CMS'): string {
+export function otpauthUrl(secret: string, account: string, issuer = 'Sigi CMS'): string {
   const label = encodeURIComponent(`${issuer}:${account}`)
   const params = new URLSearchParams({
     secret,

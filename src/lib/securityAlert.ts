@@ -15,7 +15,7 @@ export async function notifySecurity(
 ): Promise<void> {
   if (!env.SECURITY_WEBHOOK_URL) return
   const ip = req ? getClientIp(req.headers) : undefined
-  const text = `[HRIS CMS] ${message}${ip ? ` · IP ${ip}` : ''}`
+  const text = `[Sigi CMS] ${message}${ip ? ` · IP ${ip}` : ''}`
   try {
     await fetch(env.SECURITY_WEBHOOK_URL, {
       method: 'POST',

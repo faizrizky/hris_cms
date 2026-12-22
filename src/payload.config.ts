@@ -83,7 +83,7 @@ export default buildConfig({
     avatar: 'default',
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
-      titleSuffix: ' — HRIS CMS',
+      titleSuffix: ' — Sigi CMS',
       robots: 'noindex, nofollow',
       icons: [
         { rel: 'icon', type: 'image/png', url: '/hris-icon.png' },

@@ -1,6 +1,6 @@
 /**
- * Isi awal CMS HRIS. Dijalankan lewat `npm run seed`; setelah itu semua bisa diubah di admin.
- * Hanya memuat klaim yang benar untuk aplikasi HRIS. Bagian bertanda KONFIRMASI perlu dicek pemilik produk.
+ * Isi awal CMS Sigi. Dijalankan lewat `npm run seed`; setelah itu semua bisa diubah di admin.
+ * Hanya memuat klaim yang benar untuk aplikasi Sigi. Bagian bertanda KONFIRMASI perlu dicek pemilik produk.
  */
 
 type Layout = Record<string, unknown>[]
@@ -18,9 +18,9 @@ export const homeLayout = (): Layout => [
     blockType: 'hero',
     variant: 'home',
     titleLineOne: 'Your All-in-One',
-    titleLineTwo: 'HRIS Solutions',
+    titleLineTwo: 'Sigi Solutions',
     description:
-      'HRIS adalah aplikasi HR mobile untuk mengelola keseharian karyawan, mulai dari absensi wajah, cuti, lembur, approval, slip gaji, dokumen, sampai keamanan akun, semua dalam satu aplikasi yang praktis untuk karyawan, atasan, dan HR.',
+      'Sigi adalah aplikasi HR mobile untuk mengelola keseharian karyawan, mulai dari absensi wajah, cuti, lembur, approval, slip gaji, dokumen, sampai keamanan akun, semua dalam satu aplikasi yang praktis untuk karyawan, atasan, dan HR.',
     buttons: buttons(['Minta demo', DEMO_LINK], ['Pelajari selengkapnya', '#absensi', 'stroke']),
     mockup: {
       approvalsTitle: 'Antrean persetujuan',
@@ -126,7 +126,7 @@ export const homeLayout = (): Layout => [
     header: {
       title: 'Cocok untuk berbagai jenis usaha',
       description:
-        'Alur kerja tiap industri berbeda. HRIS fleksibel agar absensi, lembur, dan approval mengikuti cara kerja timmu.',
+        'Alur kerja tiap industri berbeda. Sigi fleksibel agar absensi, lembur, dan approval mengikuti cara kerja timmu.',
     },
   },
   pricingBlock('compact'),
@@ -137,9 +137,9 @@ export const homeLayout = (): Layout => [
     header: { title: 'Pertanyaan umum' },
     items: [
       {
-        question: 'Apa itu HRIS?',
+        question: 'Apa itu Sigi?',
         answer:
-          'HRIS adalah aplikasi HR mobile untuk absensi, pengajuan cuti, lembur, dan dinas luar, approval atasan, serta slip gaji. Datanya tersimpan terpusat sehingga HR dan atasan melihat informasi yang sama.',
+          'Sigi adalah aplikasi HR mobile untuk absensi, pengajuan cuti, lembur, dan dinas luar, approval atasan, serta slip gaji. Datanya tersimpan terpusat sehingga HR dan atasan melihat informasi yang sama.',
       },
       {
         question: 'Apakah karyawan bisa absen tanpa internet?',
@@ -480,8 +480,8 @@ export const tentangLayout = (): Layout => [
   {
     blockType: 'hero',
     variant: 'page',
-    title: 'Tentang HRIS.',
-    description: 'HRIS dibuat supaya absen, cuti, lembur, dan slip gaji tidak lagi menyita waktu HR.',
+    title: 'Tentang Sigi.',
+    description: 'Sigi dibuat supaya absen, cuti, lembur, dan slip gaji tidak lagi menyita waktu HR.',
     buttons: buttons(['Minta demo', DEMO_LINK]),
     visual: {
       kind: 'tilted',
@@ -507,14 +507,14 @@ export const tentangLayout = (): Layout => [
     columns: '2',
     items: [
       {
-        title: 'Mengapa HRIS',
+        title: 'Mengapa Sigi',
         description:
-          'Banyak pekerjaan HR habis untuk mengejar hal yang sama setiap bulan: rekap kehadiran, tanda tangan cuti, dan pertanyaan soal slip gaji. HRIS memindahkan semuanya ke HP karyawan dan atasan, lengkap dengan jejak yang rapi.',
+          'Banyak pekerjaan HR habis untuk mengejar hal yang sama setiap bulan: rekap kehadiran, tanda tangan cuti, dan pertanyaan soal slip gaji. Sigi memindahkan semuanya ke HP karyawan dan atasan, lengkap dengan jejak yang rapi.',
       },
       {
         // KONFIRMASI: pernyataan tentang perusahaan pembuat.
         title: 'Siapa pembuatnya',
-        description: 'HRIS dikembangkan oleh Falah Inovasi Teknologi dan terus ditambah modulnya secara bertahap.',
+        description: 'Sigi dikembangkan oleh Falah Inovasi Teknologi dan terus ditambah modulnya secara bertahap.',
       },
     ],
   },
@@ -550,7 +550,7 @@ export const legalPages = [
       { heading: 'Catatan', body: DRAFT_NOTICE },
       {
         heading: 'Data yang kami kumpulkan',
-        body: 'Melalui situs ini kami mengumpulkan data yang kamu isi di form demo: nama, perusahaan, email, nomor telepon, industri, jumlah karyawan, dan pesan.\n\nMelalui aplikasi HRIS, perusahaan pelanggan memproses data karyawan seperti kehadiran, lokasi saat absen, data wajah untuk verifikasi absen, pengajuan cuti dan lembur, serta slip gaji.',
+        body: 'Melalui situs ini kami mengumpulkan data yang kamu isi di form demo: nama, perusahaan, email, nomor telepon, industri, jumlah karyawan, dan pesan.\n\nMelalui aplikasi Sigi, perusahaan pelanggan memproses data karyawan seperti kehadiran, lokasi saat absen, data wajah untuk verifikasi absen, pengajuan cuti dan lembur, serta slip gaji.',
       },
       {
         heading: 'Cara kami menggunakan data',
@@ -569,7 +569,7 @@ export const legalPages = [
       { heading: 'Catatan', body: DRAFT_NOTICE },
       {
         heading: 'Penggunaan situs',
-        body: 'Situs ini memberi informasi tentang aplikasi HRIS. Dengan memakainya, kamu setuju tidak menyalahgunakan situs atau mengganggu layanannya.',
+        body: 'Situs ini memberi informasi tentang aplikasi Sigi. Dengan memakainya, kamu setuju tidak menyalahgunakan situs atau mengganggu layanannya.',
       },
       {
         heading: 'Form demo',
@@ -600,7 +600,7 @@ export const legalLayout = (page: (typeof legalPages)[number]): Layout => [
 
 // ── Pengaturan situs, navigasi, footer ───────────────────────────────────
 export const siteSettingsData = {
-  siteName: 'HRIS',
+  siteName: 'Sigi',
   siteDescription: 'Aplikasi HR untuk absensi wajah dan lokasi, cuti, lembur, dinas luar, approval atasan, dan slip gaji.',
   // KONFIRMASI: kontak berikut masih contoh dan wajib diganti di Settings → Site Settings.
   contact: {
@@ -617,7 +617,7 @@ export const navigationData = {
   links: [
     { label: 'Harga', href: '/harga', visible: true },
     { label: 'Tools', href: '/tools', visible: true },
-    { label: 'Tentang', href: '/tentang', visible: true },
+    { label: 'Tentang', href: '/tentang', visible: false },
   ],
   cta: { label: 'Minta demo', href: DEMO_LINK },
 }
@@ -637,12 +637,11 @@ export const footerData = {
     {
       title: 'Perusahaan',
       links: [
-        { label: 'Tentang', href: '/tentang' },
         { label: 'Minta demo', href: DEMO_LINK },
         { label: 'Privasi', href: '/privasi' },
         { label: 'Syarat dan ketentuan', href: '/syarat-ketentuan' },
       ],
     },
   ],
-  copyright: '© {year} HRIS. Dikembangkan oleh Falah Inovasi Teknologi.',
+  copyright: '© {year} Sigi. Dikembangkan oleh Falah Inovasi Teknologi.',
 }

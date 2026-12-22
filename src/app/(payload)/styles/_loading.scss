@@ -1,6 +1,6 @@
 @use 'mixins' as *;
 
-/* ── Loading overlay (uploading, saving, opening a drawer): the HRIS mark ─ */
+/* ── Loading overlay (uploading, saving, opening a drawer): the Sigi mark ─ */
 
 @keyframes hris-logo-breathe {
   0%,
@@ -47,7 +47,7 @@
 /* Logging out: the login page's card holds nothing but the loading overlay.
    Its backdrop-filter would trap the fixed overlay inside it (a squashed
    strip), so the card steps aside and the overlay covers the screen with the
-   HRIS mark, like every other loading. */
+   Sigi mark, like every other loading. */
 .template-minimal__wrap:has(.loading-overlay) {
   padding: 0;
   border: 0;

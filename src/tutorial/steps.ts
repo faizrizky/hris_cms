@@ -68,8 +68,8 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
   step({
     id: 'welcome',
     route: '',
-    titleEn: 'Welcome to HRIS CMS!',
-    titleId: 'Selamat datang di HRIS CMS!',
+    titleEn: 'Welcome to Sigi CMS!',
+    titleId: 'Selamat datang di Sigi CMS!',
     bodyEn: lines(
       'This tour shows every part of the CMS and what it changes on the website.',
       '- Next / Back (or the arrow keys) to move',
@@ -1152,8 +1152,8 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: '#nav-features',
     titleEn: 'Features',
     titleId: 'Fitur',
-    bodyEn: 'Each HRIS feature has its own detail page (/fitur/<name>) and appears in the Features mega menu. Features marked “Coming soon” are labelled as such on the site.',
-    bodyId: 'Tiap fitur HRIS punya halaman detail sendiri (/fitur/<nama>) dan tampil di mega menu Fitur. Fitur berstatus “Segera hadir” diberi label itu di situs.',
+    bodyEn: 'Each Sigi feature has its own detail page (/fitur/<name>) and appears in the Features mega menu. Features marked “Coming soon” are labelled as such on the site.',
+    bodyId: 'Tiap fitur Sigi punya halaman detail sendiri (/fitur/<nama>) dan tampil di mega menu Fitur. Fitur berstatus “Segera hadir” diberi label itu di situs.',
   }),
   step({
     id: 'features-order',
