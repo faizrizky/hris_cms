@@ -20,7 +20,7 @@ const DEMO_SCREEN = 'home'
 
 const context: RequestContext = { disableRevalidate: true, disableAudit: true }
 
-const screenAlt = (name: string) => `Layar aplikasi HRIS: ${name}`
+const screenAlt = (name: string) => `Layar aplikasi Sigi: ${name}`
 
 async function ensureScreenMedia(payload: Payload, cache: Map<string, number>, name: string): Promise<number> {
   const cached = cache.get(name)

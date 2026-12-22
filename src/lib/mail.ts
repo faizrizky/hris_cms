@@ -4,7 +4,7 @@ import { smtpEnabled } from '@/lib/env'
 
 /** Sender used until the admin sets another in Settings → Site settings → Email notifications. */
 export const DEFAULT_FROM_ADDRESS = 'noreply@falahtech.co.id'
-export const DEFAULT_FROM_NAME = 'HRIS Website'
+export const DEFAULT_FROM_NAME = 'Sigi Website'
 /** How long a visitor's submission waits for the email to be handed over. */
 const WAIT_FOR_MAIL_MS = 4000
 export const DEFAULT_SUBJECT = 'Konsultasi baru dari {name} ({organization})'

@@ -94,5 +94,5 @@ it('builds an otpauth link the authenticator apps read', () => {
   const url = new URL(otpauthUrl('ABC', 'admin@falahtech.co.id'))
   expect(url.protocol).toBe('otpauth:')
   expect(url.searchParams.get('secret')).toBe('ABC')
-  expect(url.searchParams.get('issuer')).toBe('HRIS CMS')
+  expect(url.searchParams.get('issuer')).toBe('Sigi CMS')
 })

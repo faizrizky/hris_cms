@@ -18,6 +18,7 @@ import { TestimonialsBlock } from './Testimonials'
 import { TextSectionsBlock } from './TextSections'
 import { ToolsListBlock } from './ToolsList'
 import { PromoBentoBlock } from './PromoBento'
+import { sigiBlocks } from './Sigi'
 import { WorkflowBlock } from './Workflow'
 
 export const pageBlocks = [
@@ -41,6 +42,7 @@ export const pageBlocks = [
   PromoBentoBlock,
   PartnersBlock,
   LayoutSectionBlock,
+  ...sigiBlocks,
   // Elemen kecil juga bisa langsung di halaman (seperti di editor visual).
   ...elementBlocks,
 ]

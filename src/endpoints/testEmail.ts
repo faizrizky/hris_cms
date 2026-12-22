@@ -84,7 +84,7 @@ const startTest: Endpoint = {
             email: adminEmail,
             phone: '+6281234567890',
             interest: 'Simulation Training',
-            message: 'Ini email uji dari HRIS CMS. / This is a test email from HRIS CMS.',
+            message: 'Ini email uji dari Sigi CMS. / This is a test email from Sigi CMS.',
           },
         })
         last = { ok: true, to, at: Date.now() }

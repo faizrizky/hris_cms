@@ -243,7 +243,7 @@ function TwoFactorDialog({
   }
 
   const download = () => {
-    const blob = new Blob([`HRIS CMS — recovery codes\n\n${recoveryCodes.join('\n')}\n`], {
+    const blob = new Blob([`Sigi CMS — recovery codes\n\n${recoveryCodes.join('\n')}\n`], {
       type: 'text/plain',
     })
     const link = document.createElement('a')

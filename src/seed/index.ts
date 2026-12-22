@@ -1,5 +1,5 @@
 /**
- * Mengisi CMS dengan konten awal HRIS.
+ * Mengisi CMS dengan konten awal Sigi.
  *
  *   SEED_ADMIN_EMAIL=anda@contoh.com SEED_ADMIN_PASSWORD='…' npm run seed
  *
@@ -70,7 +70,7 @@ async function main() {
     collection: 'media',
     overrideAccess: true,
     context,
-    data: { alt: 'Logo HRIS' },
+    data: { alt: 'Logo Sigi' },
     filePath: LOGO_PATH,
   })
 
