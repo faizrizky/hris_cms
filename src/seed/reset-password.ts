@@ -1,5 +1,6 @@
 /**
- * Mengganti password satu akun dan membuka kunci login-nya. Password diketik sendiri (tidak tampil).
+ * Mengganti password satu akun dan membuka kunci login-nya. Email yang belum ada dibuatkan akun admin.
+ * Password diketik sendiri (tidak tampil).
  *
  *   npm run reset:password                 # database lokal
  *   TARGET=cloud npm run reset:password    # database production (memakai .env.cloud)
@@ -43,15 +44,22 @@ try {
     limit: 1,
     overrideAccess: true,
   })
-  if (!docs[0]) throw new Error(`Akun ${email} tidak ditemukan.`)
-
-  await payload.update({
-    collection: 'users',
-    id: docs[0].id,
-    data: { password, loginAttempts: 0, lockUntil: null } as never,
-    overrideAccess: true,
-  })
-  console.log(`Password ${email} sudah diganti.`)
+  if (docs[0]) {
+    await payload.update({
+      collection: 'users',
+      id: docs[0].id,
+      data: { password, loginAttempts: 0, lockUntil: null } as never,
+      overrideAccess: true,
+    })
+    console.log(`Password ${email} sudah diganti.`)
+  } else {
+    await payload.create({
+      collection: 'users',
+      data: { email, password, roles: ['admin'] },
+      overrideAccess: true,
+    })
+    console.log(`Akun admin ${email} sudah dibuat.`)
+  }
   process.exit(0)
 } catch (error) {
   console.error(error instanceof Error ? error.message : error)
