@@ -4,7 +4,7 @@ export const UNIFIED_PLANS = [
   {
     name: 'Sigi ATS',
     badge: 'Mulai Tanpa Ganti HRIS',
-    price: 'Rp499.000',
+    price: 'Rp1.500.000',
     unit: '/bulan · 100 CV/bln',
     highlight: false,
     desc: 'Cocok untuk tim HR & recruiter yang ingin mempercepat seleksi CV dan verifikasi kandidat.',
