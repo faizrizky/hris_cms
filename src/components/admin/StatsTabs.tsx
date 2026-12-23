@@ -24,7 +24,9 @@ function Donut({ rows }: { rows: Ranked[] }) {
   const r = 52
   const c = 2 * Math.PI * r
   // Where each slice starts along the ring.
-  const starts = rows.map((_, i) => rows.slice(0, i).reduce((sum, row) => sum + (row.sessions / total) * c, 0))
+  const starts = rows.map((_, i) =>
+    rows.slice(0, i).reduce((sum, row) => sum + (row.sessions / total) * c, 0),
+  )
   return (
     <svg className="hris-donut" viewBox="0 0 140 140" aria-hidden>
       <circle cx="70" cy="70" r={r} className="hris-donut__track" />
@@ -86,7 +88,10 @@ export function StatsTabs({
           style={
             {
               '--tabs': tabs.length,
-              '--active': Math.max(0, tabs.findIndex((t) => t.key === active)),
+              '--active': Math.max(
+                0,
+                tabs.findIndex((t) => t.key === active),
+              ),
             } as React.CSSProperties
           }
         >
@@ -114,11 +119,16 @@ export function StatsTabs({
           <ol className="hris-stat-legend">
             {rows.map((row, i) => (
               <li key={row.label}>
-                <span className="hris-stat-legend__dot" style={{ background: COLORS[i % COLORS.length] }} />
+                <span
+                  className="hris-stat-legend__dot"
+                  style={{ background: COLORS[i % COLORS.length] }}
+                />
                 <span className="hris-stat-legend__label" title={row.label}>
                   {row.label}
                 </span>
-                <span className="hris-stat-legend__pct">{Math.round((row.sessions / total) * 1000) / 10}%</span>
+                <span className="hris-stat-legend__pct">
+                  {Math.round((row.sessions / total) * 1000) / 10}%
+                </span>
                 <span className="hris-stat-legend__value">
                   {fmt(row.sessions, locale)} {labels.sessions}
                 </span>

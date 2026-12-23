@@ -108,7 +108,7 @@ export function decryptSecret(stored: string | undefined): string | null {
   if (!stored) return null
   try {
     const [iv, tag, data] = stored.split('.').map((part) => Buffer.from(part, 'base64url'))
-    const decipher = createDecipheriv('aes-256-gcm', key(), iv!)
+    const decipher = createDecipheriv('aes-256-gcm', key(), iv!, { authTagLength: 16 })
     decipher.setAuthTag(tag!)
     return Buffer.concat([decipher.update(data!), decipher.final()]).toString('utf8')
   } catch {

@@ -29,7 +29,8 @@ export const Features: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'category', 'availability', '_status', 'updatedAt'],
     group: 'Solutions',
-    description: 'Setiap fitur punya halaman detail di /fitur/<slug> dan muncul di mega menu. Geser untuk mengatur urutan.',
+    description:
+      'Setiap fitur punya halaman detail di /fitur/<slug> dan muncul di mega menu. Geser untuk mengatur urutan.',
     // Terbuka di editor visual (halaman detail fitur); formulir ada satu tab di sebelahnya.
     components: { views: visualEditorViews() },
   },
@@ -45,7 +46,13 @@ export const Features: CollectionConfig = {
       {
         type: 'row',
         fields: [
-          { name: 'category', type: 'select', required: true, options: FEATURE_CATEGORIES, admin: { width: '50%' } },
+          {
+            name: 'category',
+            type: 'select',
+            required: true,
+            options: FEATURE_CATEGORIES,
+            admin: { width: '50%' },
+          },
           {
             name: 'availability',
             type: 'select',
@@ -57,7 +64,10 @@ export const Features: CollectionConfig = {
               { label: 'Sebagian', value: 'partial' },
               { label: 'Dalam rencana', value: 'planned' },
             ],
-            admin: { width: '50%', description: 'Jangan tandai Tersedia untuk fitur yang belum rilis.' },
+            admin: {
+              width: '50%',
+              description: 'Jangan tandai Tersedia untuk fitur yang belum rilis.',
+            },
           },
         ],
       },
@@ -76,7 +86,15 @@ export const Features: CollectionConfig = {
         {
           label: 'Halaman',
           fields: [
-            { name: 'heroTitle', type: 'text', required: true, maxLength: 60, admin: { description: 'H1 halaman. Maksimal 60 karakter agar tetap dua baris di HP.' } },
+            {
+              name: 'heroTitle',
+              type: 'text',
+              required: true,
+              maxLength: 60,
+              admin: {
+                description: 'H1 halaman. Maksimal 60 karakter agar tetap dua baris di HP.',
+              },
+            },
             { name: 'heroDescription', type: 'textarea', required: true, maxLength: 400 },
             {
               name: 'benefits',
@@ -112,7 +130,10 @@ export const Features: CollectionConfig = {
                 { name: 'title', type: 'text', required: true, maxLength: 80 },
                 imageField('screen', {
                   label: 'Layar aplikasi',
-                  admin: { description: 'Tangkapan layar aplikasi di HP pada bagian atas halaman. Kosongkan untuk memakai daftar di bawah.' },
+                  admin: {
+                    description:
+                      'Tangkapan layar aplikasi di HP pada bagian atas halaman. Kosongkan untuk memakai daftar di bawah.',
+                  },
                 }),
                 {
                   name: 'rows',
@@ -142,7 +163,14 @@ export const Features: CollectionConfig = {
                 { name: 'answer', type: 'textarea', required: true, maxLength: 800 },
               ],
             },
-            { name: 'related', type: 'relationship', relationTo: 'features', hasMany: true, maxRows: 4, label: 'Fitur terkait' },
+            {
+              name: 'related',
+              type: 'relationship',
+              relationTo: 'features',
+              hasMany: true,
+              maxRows: 4,
+              label: 'Fitur terkait',
+            },
           ],
         },
         { label: 'SEO', fields: [seoField] },

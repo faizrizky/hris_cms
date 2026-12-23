@@ -21,7 +21,12 @@ export function TutorialReplay() {
     <div className="hris-tutorial-replay field-type">
       <span className="hris-tutorial-replay__label">{t.tour}</span>
       <p className="hris-tutorial-replay__help">{t.replayHelp}</p>
-      <button type="button" className="hris-tutorial-replay__button" onClick={choose} disabled={running}>
+      <button
+        type="button"
+        className="hris-tutorial-replay__button"
+        onClick={choose}
+        disabled={running}
+      >
         {t.replay}
       </button>
     </div>

@@ -53,7 +53,8 @@ async function main() {
   if (users.totalDocs === 0) {
     const email = process.env.SEED_ADMIN_EMAIL
     const password = process.env.SEED_ADMIN_PASSWORD
-    if (!email || !password) throw new Error('Isi SEED_ADMIN_EMAIL dan SEED_ADMIN_PASSWORD untuk membuat admin pertama.')
+    if (!email || !password)
+      throw new Error('Isi SEED_ADMIN_EMAIL dan SEED_ADMIN_PASSWORD untuk membuat admin pertama.')
     const weak = checkPasswordStrength(password, email)
     if (weak) throw new Error(`SEED_ADMIN_PASSWORD ditolak: ${weak}`)
     await payload.create({
@@ -76,7 +77,11 @@ async function main() {
 
   // ── Fitur (dua putaran: dulu dibuat, lalu fitur terkait disambungkan) ──
   const featureIds = new Map<string, number>()
-  for (const { relatedSlugs: _related, screenFile: _screenFile, ...feature } of featuresData as (typeof featuresData[number] & { screenFile?: string })[]) {
+  for (const {
+    relatedSlugs: _related,
+    screenFile: _screenFile,
+    ...feature
+  } of featuresData as ((typeof featuresData)[number] & { screenFile?: string })[]) {
     const doc = await payload.create({
       collection: 'features',
       overrideAccess: true,
@@ -86,7 +91,9 @@ async function main() {
     featureIds.set(feature.slug, doc.id)
   }
   for (const feature of featuresData) {
-    const related = (feature.relatedSlugs ?? []).map((slug) => featureIds.get(slug)).filter((id): id is number => Boolean(id))
+    const related = (feature.relatedSlugs ?? [])
+      .map((slug) => featureIds.get(slug))
+      .filter((id): id is number => Boolean(id))
     if (related.length === 0) continue
     await payload.update({
       collection: 'features',
@@ -100,7 +107,10 @@ async function main() {
 
   // ── Solusi ───────────────────────────────────────────────────────────
   for (const solution of solutionsData) {
-    const points = solution.points.map(({ featureSlug, ...point }) => ({ ...point, feature: featureIds.get(featureSlug) }))
+    const points = solution.points.map(({ featureSlug, ...point }) => ({
+      ...point,
+      feature: featureIds.get(featureSlug),
+    }))
     await payload.create({
       collection: 'solutions',
       overrideAccess: true,
@@ -119,7 +129,11 @@ async function main() {
     { slug: 'tools', title: 'Tools', layout: toolsLayout() },
     { slug: 'demo', title: 'Demo', layout: demoLayout() },
     { slug: 'tentang', title: 'Tentang', layout: tentangLayout() },
-    ...legalPages.map((page) => ({ slug: page.slug, title: page.title, layout: legalLayout(page) })),
+    ...legalPages.map((page) => ({
+      slug: page.slug,
+      title: page.title,
+      layout: legalLayout(page),
+    })),
   ]
   for (const page of pages) {
     await payload.create({

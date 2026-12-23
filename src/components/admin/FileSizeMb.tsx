@@ -22,7 +22,8 @@ function scan() {
   for (const meta of document.querySelectorAll<HTMLElement>(META)) {
     // The size is the first piece of text; the rest (dimensions, type) stays.
     const first = meta.firstChild
-    if (!first || first.nodeType !== Node.TEXT_NODE || meta.dataset.hrisMb === first.textContent) continue
+    if (!first || first.nodeType !== Node.TEXT_NODE || meta.dataset.hrisMb === first.textContent)
+      continue
     const converted = toMegabytes(first.textContent ?? '')
     if (!converted) continue
     first.textContent = converted

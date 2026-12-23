@@ -276,11 +276,7 @@ function TwoFactorDialog({
           {error}
         </p>
       )}
-      <button
-        type="submit"
-        className="hris-2fa__primary"
-        disabled={busy || code.trim().length < 6}
-      >
+      <button type="submit" className="hris-2fa__primary" disabled={busy || code.trim().length < 6}>
         {busy ? (
           <>
             <span className="hris-2fa__spinner" aria-hidden />

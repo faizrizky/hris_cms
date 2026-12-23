@@ -42,13 +42,16 @@ const TEXT = {
     perUserInfo: 'Sessions ÷ unique users — on average, how many times each visitor came back.',
     byDevice: 'Sessions by device',
     insights: 'Insights',
-    insightsInfo: 'Automatically detected signs of a frustrating experience, as a share of sessions.',
+    insightsInfo:
+      'Automatically detected signs of a frustrating experience, as a share of sessions.',
     rageClicks: 'Rage clicks',
-    rageClicksInfo: 'Several fast clicks on the same spot — usually a sign something looked clickable but wasn’t.',
+    rageClicksInfo:
+      'Several fast clicks on the same spot — usually a sign something looked clickable but wasn’t.',
     deadClicks: 'Dead clicks',
     deadClicksInfo: 'A click that caused no visible reaction on the page.',
     excessiveScroll: 'Excessive scrolling',
-    excessiveScrollInfo: 'Fast, repeated scrolling — a sign the visitor is struggling to find something.',
+    excessiveScrollInfo:
+      'Fast, repeated scrolling — a sign the visitor is struggling to find something.',
     quickBacks: 'Quick backs',
     quickBacksInfo: 'The visitor opened a page and left again within seconds.',
     scriptErrors: 'JavaScript errors',
@@ -56,7 +59,8 @@ const TEXT = {
     errorClicks: 'Error clicks',
     errorClicksInfo: 'A click Clarity detected right where a script error happened.',
     technology: 'Technology & location',
-    technologyInfo: 'How visitors’ browser, device, operating system and country break down, by sessions.',
+    technologyInfo:
+      'How visitors’ browser, device, operating system and country break down, by sessions.',
     browsers: 'Browsers',
     devices: 'Devices',
     os: 'OS',
@@ -87,7 +91,8 @@ const TEXT = {
     emptyHelp:
       'Clarity starts counting once the website with its tracking code is live. Data usually appears a few hours after the first visits.',
     unconfigured: 'Clarity is not connected.',
-    unconfiguredHelp: 'Set CLARITY_API_TOKEN (Clarity → Settings → Data Export) in the CMS environment.',
+    unconfiguredHelp:
+      'Set CLARITY_API_TOKEN (Clarity → Settings → Data Export) in the CMS environment.',
     error: 'Could not load the statistics.',
     recheck: 'Check again',
     rechecking: 'Checking…',
@@ -120,12 +125,15 @@ const TEXT = {
     uniqueUsersInfo:
       'Orang yang berkunjung, dihitung sekali walau datang berkali-kali. Perkiraan: Clarity menghitungnya per rincian data, jadi dipakai yang paling kecil dari ketiganya.',
     perUser: 'Kunjungan per pengunjung',
-    perUserInfo: 'Kunjungan dibagi pengunjung unik — rata-rata berapa kali tiap pengunjung datang kembali.',
+    perUserInfo:
+      'Kunjungan dibagi pengunjung unik — rata-rata berapa kali tiap pengunjung datang kembali.',
     byDevice: 'Kunjungan per perangkat',
     insights: 'Insight',
-    insightsInfo: 'Tanda-tanda pengalaman yang membuat pengunjung frustrasi, terdeteksi otomatis dari persentase kunjungan.',
+    insightsInfo:
+      'Tanda-tanda pengalaman yang membuat pengunjung frustrasi, terdeteksi otomatis dari persentase kunjungan.',
     rageClicks: 'Rage click',
-    rageClicksInfo: 'Beberapa klik cepat berturut-turut di tempat yang sama — biasanya tanda sesuatu terlihat bisa diklik, padahal tidak.',
+    rageClicksInfo:
+      'Beberapa klik cepat berturut-turut di tempat yang sama — biasanya tanda sesuatu terlihat bisa diklik, padahal tidak.',
     deadClicks: 'Dead click',
     deadClicksInfo: 'Klik yang tidak menimbulkan reaksi apa pun di halaman.',
     excessiveScroll: 'Scroll berlebihan',
@@ -137,7 +145,8 @@ const TEXT = {
     errorClicks: 'Klik error',
     errorClicksInfo: 'Klik yang terdeteksi Clarity tepat saat terjadi error JavaScript.',
     technology: 'Teknologi & lokasi',
-    technologyInfo: 'Rincian browser, perangkat, sistem operasi, dan negara pengunjung, dihitung dari kunjungan.',
+    technologyInfo:
+      'Rincian browser, perangkat, sistem operasi, dan negara pengunjung, dihitung dari kunjungan.',
     browsers: 'Browser',
     devices: 'Perangkat',
     os: 'OS',
@@ -150,7 +159,8 @@ const TEXT = {
     medium: 'Medium',
     campaign: 'Kampanye',
     topPages: 'Halaman teratas',
-    topPagesInfo: 'Halaman yang paling banyak dikunjungi, beserta rata-rata kedalaman scroll dan waktu aktifnya.',
+    topPagesInfo:
+      'Halaman yang paling banyak dikunjungi, beserta rata-rata kedalaman scroll dan waktu aktifnya.',
     page: 'Halaman',
     share: 'Porsi',
     scroll: 'Scroll',
@@ -168,7 +178,8 @@ const TEXT = {
     emptyHelp:
       'Clarity mulai menghitung setelah website dengan kode pelacaknya tayang. Data biasanya muncul beberapa jam setelah kunjungan pertama.',
     unconfigured: 'Clarity belum terhubung.',
-    unconfiguredHelp: 'Isi CLARITY_API_TOKEN (Clarity → Settings → Data Export) di environment CMS.',
+    unconfiguredHelp:
+      'Isi CLARITY_API_TOKEN (Clarity → Settings → Data Export) di environment CMS.',
     error: 'Statistik tidak bisa dimuat.',
     recheck: 'Cek lagi',
     rechecking: 'Mengecek…',
@@ -192,7 +203,17 @@ function duration(seconds: number | null, t: T) {
     : `${Math.round(seconds)} ${t.s}`
 }
 
-function Kpi({ label, value, hint, info }: { label: string; value: string; hint?: string; info?: string }) {
+function Kpi({
+  label,
+  value,
+  hint,
+  info,
+}: {
+  label: string
+  value: string
+  hint?: string
+  info?: string
+}) {
   return (
     <div className="hris-stat-card">
       <span className="hris-stat-card__label">
@@ -225,7 +246,9 @@ function InsightRow({
         <Info text={info} />
       </span>
       <strong className="hris-insight__value">{value ? pct(value.percent) : '—'}</strong>
-      <span className="hris-insight__hint">{value ? `${fmt(value.sessions, locale)} ${unit}` : ''}</span>
+      <span className="hris-insight__hint">
+        {value ? `${fmt(value.sessions, locale)} ${unit}` : ''}
+      </span>
     </li>
   )
 }
@@ -248,7 +271,11 @@ function Overview({ stats, t, locale }: { stats: ClarityStats; t: T; locale: str
         />
         <Kpi
           label={t.pagesPerSession}
-          value={stats.pagesPerSession != null ? (Math.round(stats.pagesPerSession * 100) / 100).toString() : '—'}
+          value={
+            stats.pagesPerSession != null
+              ? (Math.round(stats.pagesPerSession * 100) / 100).toString()
+              : '—'
+          }
           hint={t.average}
           info={t.pagesPerSessionInfo}
         />
@@ -285,7 +312,11 @@ function Overview({ stats, t, locale }: { stats: ClarityStats; t: T; locale: str
             <div className="hris-users__big">
               <span className="hris-users__icon hris-users__icon--repeat" aria-hidden />
               <div>
-                <strong>{stats.users ? (Math.round((stats.sessions / stats.users) * 100) / 100).toString() : '—'}</strong>
+                <strong>
+                  {stats.users
+                    ? (Math.round((stats.sessions / stats.users) * 100) / 100).toString()
+                    : '—'}
+                </strong>
                 <span>
                   {t.perUser}
                   <Info text={t.perUserInfo} />
@@ -300,7 +331,10 @@ function Overview({ stats, t, locale }: { stats: ClarityStats; t: T; locale: str
                 {devices.map((d, i) => (
                   <span
                     key={d.label}
-                    style={{ width: `${(d.sessions / deviceTotal) * 100}%`, background: deviceColors[i % 4] }}
+                    style={{
+                      width: `${(d.sessions / deviceTotal) * 100}%`,
+                      background: deviceColors[i % 4],
+                    }}
                     title={d.label}
                   />
                 ))}
@@ -308,7 +342,10 @@ function Overview({ stats, t, locale }: { stats: ClarityStats; t: T; locale: str
               <ul>
                 {devices.map((d, i) => (
                   <li key={d.label}>
-                    <span className="hris-stat-legend__dot" style={{ background: deviceColors[i % 4] }} />
+                    <span
+                      className="hris-stat-legend__dot"
+                      style={{ background: deviceColors[i % 4] }}
+                    />
                     <span className="hris-users__split-label">{d.label}</span>
                     <span>{pct((d.sessions / deviceTotal) * 100)}</span>
                     <span className="hris-users__split-value">{fmt(d.sessions, locale)}</span>
@@ -490,7 +527,9 @@ export async function StatsDashboard({ i18n }: AdminViewServerProps) {
         <div>
           <h1>
             {t.title}
-            {result.status === 'ok' && result.demo ? <span className="hris-stats__demo">{t.demo}</span> : null}
+            {result.status === 'ok' && result.demo ? (
+              <span className="hris-stats__demo">{t.demo}</span>
+            ) : null}
           </h1>
           <p>{t.lead}</p>
           {result.status === 'ok' && result.fetchedAt ? (
@@ -508,7 +547,12 @@ export async function StatsDashboard({ i18n }: AdminViewServerProps) {
             </p>
           ) : null}
         </div>
-        <a className="hris-stats__open" href={CLARITY_URL} target="_blank" rel="noopener noreferrer">
+        <a
+          className="hris-stats__open"
+          href={CLARITY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {t.open} ↗
         </a>
       </header>
@@ -518,7 +562,11 @@ export async function StatsDashboard({ i18n }: AdminViewServerProps) {
       ) : (
         <div className="hris-stats__message">
           <strong>
-            {result.status === 'empty' ? t.empty : result.status === 'unconfigured' ? t.unconfigured : t.error}
+            {result.status === 'empty'
+              ? t.empty
+              : result.status === 'unconfigured'
+                ? t.unconfigured
+                : t.error}
           </strong>
           <p>
             {result.status === 'empty'
@@ -527,11 +575,15 @@ export async function StatsDashboard({ i18n }: AdminViewServerProps) {
                 ? t.unconfiguredHelp
                 : result.message}
           </p>
-          {result.status === 'empty' && result.fetchedAt ? <Recheck fetchedAt={result.fetchedAt} t={t} /> : null}
+          {result.status === 'empty' && result.fetchedAt ? (
+            <Recheck fetchedAt={result.fetchedAt} t={t} />
+          ) : null}
         </div>
       )}
       <p className="hris-stats__note">
-        {result.status === 'ok' && result.detailsAt ? `${t.details(clock(result.detailsAt, locale))} ` : null}
+        {result.status === 'ok' && result.detailsAt
+          ? `${t.details(clock(result.detailsAt, locale))} `
+          : null}
         {t.note}
       </p>
     </div>

@@ -1,8 +1,4 @@
-import type {
-  CollectionConfig,
-  GlobalConfig,
-  PayloadRequest,
-} from 'payload'
+import type { CollectionConfig, GlobalConfig, PayloadRequest } from 'payload'
 
 /**
  * Real save progress. A save through /api/hris-save (see
@@ -20,7 +16,11 @@ const KEY = 'hrisSaveProgress'
 
 type Reporter = { slug: string; last: number; send: (stage: SaveStage) => void }
 
-export function attachProgress(req: PayloadRequest, slug: string, send: (stage: SaveStage) => void) {
+export function attachProgress(
+  req: PayloadRequest,
+  slug: string,
+  send: (stage: SaveStage) => void,
+) {
   req.context = { ...req.context, [KEY]: { slug, last: 0, send } satisfies Reporter }
 }
 
@@ -29,7 +29,11 @@ export function attachProgress(req: PayloadRequest, slug: string, send: (stage: 
  * the way (e.g. the audit log entry) are ignored, and a stage is only ever
  * reported once, in order.
  */
-export function reportProgress(req: PayloadRequest | undefined, slug: string | null, stage: SaveStage) {
+export function reportProgress(
+  req: PayloadRequest | undefined,
+  slug: string | null,
+  stage: SaveStage,
+) {
   const reporter = req?.context?.[KEY] as Reporter | undefined
   if (!reporter || (slug !== null && reporter.slug !== slug)) return
   if (ORDER[stage] <= reporter.last) return

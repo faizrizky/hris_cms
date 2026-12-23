@@ -87,11 +87,7 @@
         "answer": "Tidak. Lokasi hanya dicek pada saat absen untuk memastikan karyawan berada di area kerja."
       }
     ],
-    "relatedSlugs": [
-      "koreksi-absensi",
-      "lembur-online",
-      "approval-berjenjang"
-    ],
+    "relatedSlugs": ["koreksi-absensi", "lembur-online", "approval-berjenjang"],
     "availability": "available",
     "screenFile": "face-recognition"
   },
@@ -159,10 +155,7 @@
         "answer": "Bisa, sesuai kebijakan perusahaan mengenai batas waktu pengajuan."
       }
     ],
-    "relatedSlugs": [
-      "absensi-online",
-      "approval-berjenjang"
-    ],
+    "relatedSlugs": ["absensi-online", "approval-berjenjang"],
     "availability": "available",
     "screenFile": "correction-history"
   },
@@ -237,11 +230,7 @@
         "answer": "Cuti yang disetujui tercatat sebagai kehadiran yang sah sehingga rekap tidak perlu dikoreksi manual."
       }
     ],
-    "relatedSlugs": [
-      "approval-berjenjang",
-      "dinas-luar-dan-wfh",
-      "slip-gaji-online"
-    ],
+    "relatedSlugs": ["approval-berjenjang", "dinas-luar-dan-wfh", "slip-gaji-online"],
     "availability": "available",
     "screenFile": "leave"
   },
@@ -312,11 +301,7 @@
         "answer": "Ada. Coba kalkulator upah lembur gratis di halaman Tools untuk memperkirakan hitungannya."
       }
     ],
-    "relatedSlugs": [
-      "absensi-online",
-      "approval-berjenjang",
-      "slip-gaji-online"
-    ],
+    "relatedSlugs": ["absensi-online", "approval-berjenjang", "slip-gaji-online"],
     "availability": "available",
     "screenFile": "overtime"
   },
@@ -402,10 +387,7 @@
         "answer": "Klaim biaya (reimbursement) masih dalam rencana."
       }
     ],
-    "relatedSlugs": [
-      "cuti-online",
-      "approval-berjenjang"
-    ],
+    "relatedSlugs": ["cuti-online", "approval-berjenjang"],
     "availability": "available",
     "screenFile": "trip"
   },
@@ -478,11 +460,7 @@
         "answer": "Cuti, lembur, dinas luar, WFH, koreksi absen, dokumen, dan perubahan profil."
       }
     ],
-    "relatedSlugs": [
-      "cuti-online",
-      "lembur-online",
-      "koreksi-absensi"
-    ],
+    "relatedSlugs": ["cuti-online", "lembur-online", "koreksi-absensi"],
     "availability": "available",
     "screenFile": "approvals"
   },
@@ -550,10 +528,7 @@
         "answer": "Ya, riwayat periode sebelumnya tetap tersedia."
       }
     ],
-    "relatedSlugs": [
-      "ringkasan-pajak-bpjs",
-      "keamanan-akun"
-    ],
+    "relatedSlugs": ["ringkasan-pajak-bpjs", "keamanan-akun"],
     "availability": "available",
     "screenFile": "payslip"
   },
@@ -617,9 +592,7 @@
         "answer": "Aplikasi menampilkan ringkasan potongan dari payroll perusahaan. Untuk perkiraan sendiri, coba kalkulator di halaman Tools."
       }
     ],
-    "relatedSlugs": [
-      "slip-gaji-online"
-    ],
+    "relatedSlugs": ["slip-gaji-online"],
     "availability": "available",
     "screenFile": "tax-bpjs"
   },
@@ -687,10 +660,7 @@
         "answer": "Ya, perubahan profil melewati approval agar data tetap valid."
       }
     ],
-    "relatedSlugs": [
-      "approval-berjenjang",
-      "keamanan-akun"
-    ],
+    "relatedSlugs": ["approval-berjenjang", "keamanan-akun"],
     "availability": "available",
     "screenFile": "profile"
   },
@@ -754,9 +724,7 @@
         "answer": "HR atau peran yang diberi wewenang oleh perusahaan."
       }
     ],
-    "relatedSlugs": [
-      "dokumen-digital"
-    ],
+    "relatedSlugs": ["dokumen-digital"],
     "availability": "available",
     "screenFile": "announcements"
   },
@@ -831,10 +799,7 @@
         "answer": "Belum. Saat ini tersedia kunci biometrik, ganti kata sandi, dan pengelolaan sesi perangkat."
       }
     ],
-    "relatedSlugs": [
-      "slip-gaji-online",
-      "dokumen-digital"
-    ],
+    "relatedSlugs": ["slip-gaji-online", "dokumen-digital"],
     "availability": "available",
     "screenFile": "security"
   },
@@ -896,9 +861,7 @@
         "answer": "Belum. Saat ini tersedia appraisal dan target. Penilaian 360 derajat dalam rencana."
       }
     ],
-    "relatedSlugs": [
-      "approval-berjenjang"
-    ],
+    "relatedSlugs": ["approval-berjenjang"],
     "availability": "partial",
     "screenFile": "appraisal"
   },
@@ -966,11 +929,7 @@
         "answer": "Karyawan bisa mengajukan pendaftaran ulang yang ditinjau HR."
       }
     ],
-    "relatedSlugs": [
-      "absensi-online",
-      "koreksi-absensi",
-      "keamanan-akun"
-    ],
+    "relatedSlugs": ["absensi-online", "koreksi-absensi", "keamanan-akun"],
     "availability": "available",
     "screenFile": "face-register"
   },
@@ -1042,11 +1001,7 @@
         "answer": "Atasan melihat anggota timnya sesuai struktur yang diatur HR."
       }
     ],
-    "relatedSlugs": [
-      "absensi-online",
-      "approval-berjenjang",
-      "cuti-online"
-    ],
+    "relatedSlugs": ["absensi-online", "approval-berjenjang", "cuti-online"],
     "availability": "available",
     "screenFile": "employees"
   },
@@ -1113,11 +1068,7 @@
         "answer": "Tidak. Perubahan berlaku setelah HR menyetujuinya."
       }
     ],
-    "relatedSlugs": [
-      "dokumen-digital",
-      "approval-berjenjang",
-      "database-karyawan"
-    ],
+    "relatedSlugs": ["dokumen-digital", "approval-berjenjang", "database-karyawan"],
     "availability": "available",
     "screenFile": "personal-data"
   },
@@ -1184,11 +1135,7 @@
         "answer": "Belum. Saat ini notifikasi tampil di dalam aplikasi; notifikasi push sedang disiapkan."
       }
     ],
-    "relatedSlugs": [
-      "approval-berjenjang",
-      "pengumuman-perusahaan",
-      "cuti-online"
-    ],
+    "relatedSlugs": ["approval-berjenjang", "pengumuman-perusahaan", "cuti-online"],
     "availability": "partial",
     "screenFile": "inbox"
   },
@@ -1252,11 +1199,7 @@
         "answer": "Bisa. HR dapat menambah kolom data sesuai kebutuhan perusahaan."
       }
     ],
-    "relatedSlugs": [
-      "dokumen-digital",
-      "profil-dan-data-karyawan",
-      "hak-akses-peran"
-    ],
+    "relatedSlugs": ["dokumen-digital", "profil-dan-data-karyawan", "hak-akses-peran"],
     "availability": "available"
   },
   {
@@ -1319,11 +1262,7 @@
         "answer": "Belum. Permintaan ganti shift ada dalam rencana."
       }
     ],
-    "relatedSlugs": [
-      "absensi-online",
-      "database-karyawan",
-      "kebijakan-cuti-dan-hari-libur"
-    ],
+    "relatedSlugs": ["absensi-online", "database-karyawan", "kebijakan-cuti-dan-hari-libur"],
     "availability": "available"
   },
   {
@@ -1386,11 +1325,7 @@
         "answer": "Bisa. HR menetapkan hari libur dan cuti bersama perusahaan."
       }
     ],
-    "relatedSlugs": [
-      "cuti-online",
-      "shift-dan-jadwal",
-      "approval-berjenjang"
-    ],
+    "relatedSlugs": ["cuti-online", "shift-dan-jadwal", "approval-berjenjang"],
     "availability": "available"
   },
   {
@@ -1453,11 +1388,7 @@
         "answer": "Belum. THR dan penggajian terjadwal ada dalam rencana."
       }
     ],
-    "relatedSlugs": [
-      "slip-gaji-online",
-      "ringkasan-pajak-bpjs",
-      "database-karyawan"
-    ],
+    "relatedSlugs": ["slip-gaji-online", "ringkasan-pajak-bpjs", "database-karyawan"],
     "availability": "available"
   },
   {
@@ -1525,11 +1456,7 @@
         "answer": "Belum. Autentikasi dua langkah ada dalam rencana."
       }
     ],
-    "relatedSlugs": [
-      "keamanan-akun",
-      "approval-berjenjang",
-      "database-karyawan"
-    ],
+    "relatedSlugs": ["keamanan-akun", "approval-berjenjang", "database-karyawan"],
     "availability": "available"
   },
   {
@@ -1596,11 +1523,7 @@
         "answer": "HR meninjau dan memutuskan untuk menyetujui atau menolaknya."
       }
     ],
-    "relatedSlugs": [
-      "absensi-online",
-      "verifikasi-wajah",
-      "koreksi-absensi"
-    ],
+    "relatedSlugs": ["absensi-online", "verifikasi-wajah", "koreksi-absensi"],
     "availability": "available",
     "screenFile": "checkin-review"
   },
@@ -1664,10 +1587,7 @@
         "answer": "Bahasa Indonesia dan Inggris."
       }
     ],
-    "relatedSlugs": [
-      "keamanan-akun",
-      "notifikasi"
-    ],
+    "relatedSlugs": ["keamanan-akun", "notifikasi"],
     "availability": "available",
     "screenFile": "profile"
   }

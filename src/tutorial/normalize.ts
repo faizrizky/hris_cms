@@ -10,7 +10,8 @@ import type { TutorialFrame, TutorialRole, TutorialStep } from './steps'
 const ROLES: TutorialRole[] = ['admin', 'editor']
 const LIMITS = { route: 200, target: 400, clickFirst: 400, title: 80, body: 600 }
 
-const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
+const text = (value: unknown, max: number) =>
+  typeof value === 'string' ? value.trim().slice(0, max) : ''
 
 export const MAX_TUTORIAL_STEPS = 150
 
@@ -28,7 +29,9 @@ export function normalizeSteps(value: unknown): TutorialStep[] | null {
     let id = text(s.id, 60).replace(/[^\w-]/g, '') || newStepId()
     if (seen.has(id)) id = newStepId()
     seen.add(id)
-    const roles = Array.isArray(s.roles) ? ROLES.filter((r) => (s.roles as unknown[]).includes(r)) : ROLES
+    const roles = Array.isArray(s.roles)
+      ? ROLES.filter((r) => (s.roles as unknown[]).includes(r))
+      : ROLES
     return [
       {
         id,
@@ -52,7 +55,9 @@ export function stepsProblem(value: unknown, lang: 'en' | 'id'): string | null {
   if (value == null) return null
   if (!Array.isArray(value)) return lang === 'id' ? 'Format langkah tidak valid.' : 'Invalid steps.'
   if (value.length > MAX_TUTORIAL_STEPS)
-    return lang === 'id' ? `Maksimal ${MAX_TUTORIAL_STEPS} langkah.` : `At most ${MAX_TUTORIAL_STEPS} steps.`
+    return lang === 'id'
+      ? `Maksimal ${MAX_TUTORIAL_STEPS} langkah.`
+      : `At most ${MAX_TUTORIAL_STEPS} steps.`
   for (const [i, raw] of value.entries()) {
     const s = (raw ?? {}) as Record<string, unknown>
     const n = i + 1
@@ -64,7 +69,9 @@ export function stepsProblem(value: unknown, lang: 'en' | 'id'): string | null {
         ? `Langkah ${n}: judul dan teks (Indonesia & Inggris) wajib diisi.`
         : `Step ${n}: the title and text (Indonesian & English) are required.`
     if (Array.isArray(s.roles) && !s.roles.length)
-      return lang === 'id' ? `Langkah ${n}: pilih minimal satu role.` : `Step ${n}: choose at least one role.`
+      return lang === 'id'
+        ? `Langkah ${n}: pilih minimal satu role.`
+        : `Step ${n}: choose at least one role.`
   }
   return null
 }

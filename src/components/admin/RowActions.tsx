@@ -54,10 +54,7 @@ export function RowActions({ rowData, collectionSlug }: DefaultCellComponentProp
 
   return (
     <div className="hris-row-actions">
-      <Link
-        className="hris-row-actions__btn"
-        href={`${admin}/collections/${collectionSlug}/${id}`}
-      >
+      <Link className="hris-row-actions__btn" href={`${admin}/collections/${collectionSlug}/${id}`}>
         {isId ? 'Edit' : 'Edit'}
       </Link>
       {canDelete && (

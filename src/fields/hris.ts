@@ -96,12 +96,15 @@ export const visualField = (defaultKind = 'none'): GroupField => ({
       name: 'title',
       type: 'text',
       maxLength: 80,
-      admin: { condition: (_, s) => ['isometric', 'phone', 'offer', 'calculator'].includes(s?.kind) },
+      admin: {
+        condition: (_, s) => ['isometric', 'phone', 'offer', 'calculator'].includes(s?.kind),
+      },
     },
     imageField('screen', {
       label: 'Layar aplikasi',
       admin: {
-        description: 'Tangkapan layar aplikasi di dalam HP. Kosongkan untuk HP berisi daftar di bawah.',
+        description:
+          'Tangkapan layar aplikasi di dalam HP. Kosongkan untuk HP berisi daftar di bawah.',
         condition: (_, s) => s?.kind === 'phone',
       },
     }),
@@ -118,7 +121,8 @@ export const visualField = (defaultKind = 'none'): GroupField => ({
       maxRows: 6,
       labels: { singular: 'Baris', plural: 'Baris' },
       admin: {
-        condition: (_, s) => s?.kind && s.kind !== 'none' && s.kind !== 'shield' && s?.rowsSource === 'manual',
+        condition: (_, s) =>
+          s?.kind && s.kind !== 'none' && s.kind !== 'shield' && s?.rowsSource === 'manual',
       },
       fields: [
         { name: 'title', type: 'text', required: true, maxLength: 80 },

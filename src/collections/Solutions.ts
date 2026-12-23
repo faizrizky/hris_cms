@@ -15,7 +15,8 @@ export const Solutions: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'type', 'showOnHome', '_status', 'updatedAt'],
     group: 'Solutions',
-    description: 'Setiap solusi punya halaman detail di /solusi/<slug> dan muncul di mega menu. Geser untuk mengatur urutan.',
+    description:
+      'Setiap solusi punya halaman detail di /solusi/<slug> dan muncul di mega menu. Geser untuk mengatur urutan.',
     components: { views: visualEditorViews() },
   },
   access: contentAccess(publishedOrAuthenticated),
@@ -41,10 +42,22 @@ export const Solutions: CollectionConfig = {
             ],
             admin: { width: '50%' },
           },
-          { name: 'showOnHome', type: 'checkbox', label: 'Tampilkan di beranda', defaultValue: false, admin: { width: '50%' } },
+          {
+            name: 'showOnHome',
+            type: 'checkbox',
+            label: 'Tampilkan di beranda',
+            defaultValue: false,
+            admin: { width: '50%' },
+          },
         ],
       },
-      { name: 'tagline', type: 'text', required: true, maxLength: 120, admin: { description: 'Satu kalimat untuk kartu dan mega menu.' } },
+      {
+        name: 'tagline',
+        type: 'text',
+        required: true,
+        maxLength: 120,
+        admin: { description: 'Satu kalimat untuk kartu dan mega menu.' },
+      },
     ]),
     slugField('name'),
     {
@@ -73,7 +86,12 @@ export const Solutions: CollectionConfig = {
               fields: [
                 { name: 'title', type: 'text', required: true, maxLength: 80 },
                 { name: 'description', type: 'textarea', required: true, maxLength: 300 },
-                { name: 'feature', type: 'relationship', relationTo: 'features', label: 'Fitur terkait' },
+                {
+                  name: 'feature',
+                  type: 'relationship',
+                  relationTo: 'features',
+                  label: 'Fitur terkait',
+                },
               ],
             },
           ],

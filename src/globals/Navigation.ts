@@ -10,7 +10,11 @@ export const Navigation: GlobalConfig = {
   admin: { group: 'Settings' },
   // The website reads the published version; drafts (and `?draft=true`)
   // stay behind sign-in.
-  access: { read: publishedOrAuthenticated, readVersions: isAuthenticated, update: isAuthenticated },
+  access: {
+    read: publishedOrAuthenticated,
+    readVersions: isAuthenticated,
+    update: isAuthenticated,
+  },
   // Like pages: changes are drafts (saved automatically) until published.
   versions: {
     drafts: { autosave: { interval: 2000, showSaveDraftButton: true }, schedulePublish: true },

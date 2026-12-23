@@ -52,9 +52,12 @@ export function HrisNavClient({ groups }: { groups: NavGroupData[] }) {
   // It also finishes its glide if the page arrives first.
   // The new page is opened once the tab has landed: loading it meanwhile would
   // make the glide stutter and cut it short.
-  const [slide, setSlide] = useState<{ fromId?: string; toId: string; href: string; path: string } | null>(
-    null,
-  )
+  const [slide, setSlide] = useState<{
+    fromId?: string
+    toId: string
+    href: string
+    path: string
+  } | null>(null)
   const sliding = slide && slide.path === pathname ? slide : null
   const tabRef = useSlidingTab(sliding, go)
 
@@ -90,7 +93,8 @@ export function HrisNavClient({ groups }: { groups: NavGroupData[] }) {
                 const isActive =
                   item.id === 'nav-statistics'
                     ? pathname === item.href || pathname === `${item.href}/`
-                    : pathname.startsWith(item.href) && ['/', undefined].includes(pathname[item.href.length])
+                    : pathname.startsWith(item.href) &&
+                      ['/', undefined].includes(pathname[item.href.length])
                 return (
                   <Link
                     key={item.id}
@@ -180,7 +184,12 @@ function useSlidingTab(
       const box = el?.getBoundingClientRect()
       const origin = wrap.getBoundingClientRect()
       return box && box.height > 4
-        ? { top: box.top - origin.top, left: box.left - origin.left, width: box.width, height: box.height }
+        ? {
+            top: box.top - origin.top,
+            left: box.left - origin.left,
+            width: box.width,
+            height: box.height,
+          }
         : null
     }
     const to = rectOf(slide.toId)
@@ -234,7 +243,11 @@ function useSlidingTab(
     )
     const counter = bgs.map((bg) =>
       bg.animate(
-        stops.map((k) => ({ transform: `translateY(${-k.y}px)`, offset: k.offset, easing: k.easing })),
+        stops.map((k) => ({
+          transform: `translateY(${-k.y}px)`,
+          offset: k.offset,
+          easing: k.easing,
+        })),
         timing,
       ),
     )

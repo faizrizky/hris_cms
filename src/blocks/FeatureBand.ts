@@ -10,7 +10,12 @@ export const FeatureBandBlock: Block = {
   interfaceName: 'FeatureBandBlock',
   labels: { singular: 'Pita HP', plural: 'Pita HP' },
   fields: [
-    { name: 'anchor', type: 'text', maxLength: 40, admin: { description: 'ID untuk tautan #bagian, mis. absensi.' } },
+    {
+      name: 'anchor',
+      type: 'text',
+      maxLength: 40,
+      admin: { description: 'ID untuk tautan #bagian, mis. absensi.' },
+    },
     {
       name: 'screen',
       type: 'select',
@@ -23,7 +28,9 @@ export const FeatureBandBlock: Block = {
     },
     imageField('screenImage', {
       label: 'Layar aplikasi (gambar)',
-      admin: { description: 'Tangkapan layar aplikasi. Jika diisi, menggantikan layar beranimasi di atas.' },
+      admin: {
+        description: 'Tangkapan layar aplikasi. Jika diisi, menggantikan layar beranimasi di atas.',
+      },
     }),
     tagField(),
     sectionHeaderField({ eyebrow: false }),
@@ -44,12 +51,27 @@ export const FeatureBandBlock: Block = {
       admin: { description: 'Tanggal (layar absen) atau anak judul (layar approval).' },
     },
     textListField('chips', 'Chip hasil absen', 4),
-    { name: 'screenButton', type: 'text', maxLength: 40, admin: { condition: (_, s) => s?.screen === 'faceScan' } },
+    {
+      name: 'screenButton',
+      type: 'text',
+      maxLength: 40,
+      admin: { condition: (_, s) => s?.screen === 'faceScan' },
+    },
     {
       type: 'row',
       fields: [
-        { name: 'pendingLabel', type: 'text', maxLength: 30, admin: { condition: (_, s) => s?.screen === 'approval', width: '50%' } },
-        { name: 'doneLabel', type: 'text', maxLength: 30, admin: { condition: (_, s) => s?.screen === 'approval', width: '50%' } },
+        {
+          name: 'pendingLabel',
+          type: 'text',
+          maxLength: 30,
+          admin: { condition: (_, s) => s?.screen === 'approval', width: '50%' },
+        },
+        {
+          name: 'doneLabel',
+          type: 'text',
+          maxLength: 30,
+          admin: { condition: (_, s) => s?.screen === 'approval', width: '50%' },
+        },
       ],
     },
     {

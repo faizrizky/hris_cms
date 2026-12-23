@@ -28,7 +28,6 @@ for (const doc of all.docs) {
   const ext = (doc.filename ?? '').split('.').pop() || 'bin'
   const base =
     (doc.alt ?? '')
-      // eslint-disable-next-line no-control-regex
       .replace(/[\u0000-\u001f<>:"|?*/\\]/g, '')
       .replace(/\s+/g, ' ')
       .trim()
@@ -37,7 +36,12 @@ for (const doc of all.docs) {
   for (let n = 1; taken.has(name.toLowerCase()); n++) name = `${base}-${n}.${ext}`
   taken.add(name.toLowerCase())
   // Straight to the database: no upload, no hooks, no website refresh.
-  await payload.db.updateOne({ collection: 'media', id: doc.id, data: { displayName: name }, returning: false })
+  await payload.db.updateOne({
+    collection: 'media',
+    id: doc.id,
+    data: { displayName: name },
+    returning: false,
+  })
   named++
   console.log(`${doc.id}\t${name}`)
 }

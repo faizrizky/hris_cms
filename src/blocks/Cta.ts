@@ -9,5 +9,9 @@ export const CtaBlock: Block = {
   slug: 'cta',
   interfaceName: 'CtaBlock',
   labels: { singular: 'Ajakan Penutup', plural: 'Ajakan Penutup' },
-  fields: [sectionHeaderField({ eyebrow: false }), buttonsField(1), textListField('guarantees', 'Jaminan demo', 4)],
+  fields: [
+    sectionHeaderField({ eyebrow: false }),
+    buttonsField(1),
+    textListField('guarantees', 'Jaminan demo', 4),
+  ],
 }

@@ -61,7 +61,12 @@ const field = (name: string) => `.field-type:has(#field-${name}), #field-${name}
 
 const lines = (...l: string[]) => l.join('\n')
 
-const step = (s: TutorialStep): TutorialStep => ({ enabled: true, roles: ALL, frame: 'admin', ...s })
+const step = (s: TutorialStep): TutorialStep => ({
+  enabled: true,
+  roles: ALL,
+  frame: 'admin',
+  ...s,
+})
 
 export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
   // ── Introduction ──────────────────────────────────────────────────────
@@ -429,8 +434,10 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: '[class*="_PuckLayout-nav_"], [class*="_PuckPluginTab--visible_"]',
     titleEn: 'Structure',
     titleId: 'Struktur',
-    bodyEn: 'All the sections of the page, in order. Drag them to reorder: the website shows the sections in exactly this order.',
-    bodyId: 'Semua bagian halaman secara berurutan. Seret untuk mengubah urutan: website menampilkan bagian-bagian persis dalam urutan ini.',
+    bodyEn:
+      'All the sections of the page, in order. Drag them to reorder: the website shows the sections in exactly this order.',
+    bodyId:
+      'Semua bagian halaman secara berurutan. Seret untuk mengubah urutan: website menampilkan bagian-bagian persis dalam urutan ini.',
   }),
   step({
     id: 'editor-language',
@@ -458,7 +465,8 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     titleEn: 'Desktop, tablet, phone',
     titleId: 'Desktop, tablet, HP',
     bodyEn: 'Check how the page looks on a phone, a tablet and a desktop, and zoom in or out.',
-    bodyId: 'Cek tampilan halaman di HP, tablet, dan desktop, serta perbesar atau perkecil tampilannya.',
+    bodyId:
+      'Cek tampilan halaman di HP, tablet, dan desktop, serta perbesar atau perkecil tampilannya.',
   }),
   step({
     id: 'editor-save',
@@ -651,8 +659,14 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: `${sectionCard(1, 1)}, ${sectionCard(1, 3)}`,
     titleEn: 'Problems: images',
     titleId: 'Daftar masalah: gambar',
-    bodyEn: lines('- Background: behind the whole section', '- Image: the picture on the right, shown when no item has its own'),
-    bodyId: lines('- Latar belakang: di belakang seluruh section', '- Gambar: gambar di kanan, dipakai bila item tidak punya gambar sendiri'),
+    bodyEn: lines(
+      '- Background: behind the whole section',
+      '- Image: the picture on the right, shown when no item has its own',
+    ),
+    bodyId: lines(
+      '- Latar belakang: di belakang seluruh section',
+      '- Gambar: gambar di kanan, dipakai bila item tidak punya gambar sendiri',
+    ),
   }),
 
   // Video showcase
@@ -707,8 +721,14 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: `${sectionField(3, 'header')}, ${sectionCard(3, 1)}`,
     titleEn: 'Solution highlights: header and background',
     titleId: 'Sorotan solusi: header dan latar',
-    bodyEn: lines('- Header: small label, title and introduction', '- Background: behind the section'),
-    bodyId: lines('- Header: label kecil, judul, dan pengantar', '- Latar belakang: di belakang section'),
+    bodyEn: lines(
+      '- Header: small label, title and introduction',
+      '- Background: behind the section',
+    ),
+    bodyId: lines(
+      '- Header: label kecil, judul, dan pengantar',
+      '- Latar belakang: di belakang section',
+    ),
   }),
   step({
     id: 'form-highlights-featured',
@@ -737,8 +757,10 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: sectionField(3, 'items'),
     titleEn: 'Solution highlights: other cards',
     titleId: 'Sorotan solusi: kartu lainnya',
-    bodyEn: 'Up to 7 smaller cards next to the featured one, each with an image, a title, a text and tags. Drag them to reorder.',
-    bodyId: 'Maks. 7 kartu lebih kecil di samping kartu utama, masing-masing dengan gambar, judul, teks, dan tag. Seret untuk mengubah urutan.',
+    bodyEn:
+      'Up to 7 smaller cards next to the featured one, each with an image, a title, a text and tags. Drag them to reorder.',
+    bodyId:
+      'Maks. 7 kartu lebih kecil di samping kartu utama, masing-masing dengan gambar, judul, teks, dan tag. Seret untuk mengubah urutan.',
   }),
 
   // Expertise + stats
@@ -749,8 +771,14 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: `${sectionField(4, 'header')}, ${sectionCard(4, 1)}`,
     titleEn: 'Expertise: header and background',
     titleId: 'Keahlian: header dan latar',
-    bodyEn: lines('- Header: small label, title and introduction', '- Background: behind the section'),
-    bodyId: lines('- Header: label kecil, judul, dan pengantar', '- Latar belakang: di belakang section'),
+    bodyEn: lines(
+      '- Header: small label, title and introduction',
+      '- Background: behind the section',
+    ),
+    bodyId: lines(
+      '- Header: label kecil, judul, dan pengantar',
+      '- Latar belakang: di belakang section',
+    ),
   }),
   step({
     id: 'form-expertise-stats',
@@ -780,7 +808,8 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     titleEn: 'Expertise: cards',
     titleId: 'Keahlian: kartu',
     bodyEn: 'Up to 6 cards, each with an image or icon, a title and a text. Drag them to reorder.',
-    bodyId: 'Maks. 6 kartu, masing-masing dengan gambar atau ikon, judul, dan teks. Seret untuk mengubah urutan.',
+    bodyId:
+      'Maks. 6 kartu, masing-masing dengan gambar atau ikon, judul, dan teks. Seret untuk mengubah urutan.',
   }),
 
   // Certifications
@@ -861,7 +890,8 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: sectionField(7, 'buttons'),
     titleEn: 'Call to action: buttons',
     titleId: 'Ajakan (CTA): tombol',
-    bodyEn: 'The buttons of the invitation, e.g. “Contact us”: label, link and style (Fill or Outline).',
+    bodyEn:
+      'The buttons of the invitation, e.g. “Contact us”: label, link and style (Fill or Outline).',
     bodyId: 'Tombol ajakan, misalnya “Hubungi kami”: label, link, dan gaya (Fill atau Outline).',
   }),
   step({
@@ -912,7 +942,8 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     titleEn: 'Versions',
     titleId: 'Versions',
     bodyEn: 'Every save is kept (up to 50 per page). The number is how many there are.',
-    bodyId: 'Setiap simpanan tercatat (sampai 50 per halaman). Angkanya adalah jumlah versi yang ada.',
+    bodyId:
+      'Setiap simpanan tercatat (sampai 50 per halaman). Angkanya adalah jumlah versi yang ada.',
   }),
   step({
     id: 'versions-list',
@@ -1090,8 +1121,10 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: DRAG,
     titleEn: 'Order of the partners',
     titleId: 'Urutan partner',
-    bodyEn: 'Drag a row by its handle to move it up or down. The website shows the partner logos (the moving logo strip) in this order.',
-    bodyId: 'Seret baris lewat pegangannya untuk menaikkan atau menurunkan. Website menampilkan logo partner (deretan logo yang bergerak) dalam urutan ini.',
+    bodyEn:
+      'Drag a row by its handle to move it up or down. The website shows the partner logos (the moving logo strip) in this order.',
+    bodyId:
+      'Seret baris lewat pegangannya untuk menaikkan atau menurunkan. Website menampilkan logo partner (deretan logo yang bergerak) dalam urutan ini.',
   }),
   step({
     id: 'partners-content',
@@ -1120,7 +1153,10 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
       '- Logo: shown muted on the website',
       '- Logo (hover): the original colour version, shown when the mouse is over it',
     ),
-    bodyId: lines('- Logo: tampil dengan warna redup di website', '- Logo (hover): versi berwarna aslinya, tampil saat kursor diarahkan'),
+    bodyId: lines(
+      '- Logo: tampil dengan warna redup di website',
+      '- Logo (hover): versi berwarna aslinya, tampil saat kursor diarahkan',
+    ),
   }),
   step({
     id: 'partners-publish',
@@ -1144,7 +1180,6 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     ),
   }),
 
-
   // ── Features & solutions ──────────────────────────────────────────────
   step({
     id: 'features',
@@ -1152,8 +1187,10 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: '#nav-features',
     titleEn: 'Features',
     titleId: 'Fitur',
-    bodyEn: 'Each Sigi feature has its own detail page (/fitur/<name>) and appears in the Features mega menu. Features marked “Coming soon” are labelled as such on the site.',
-    bodyId: 'Tiap fitur Sigi punya halaman detail sendiri (/fitur/<nama>) dan tampil di mega menu Fitur. Fitur berstatus “Segera hadir” diberi label itu di situs.',
+    bodyEn:
+      'Each Sigi feature has its own detail page (/fitur/<name>) and appears in the Features mega menu. Features marked “Coming soon” are labelled as such on the site.',
+    bodyId:
+      'Tiap fitur Sigi punya halaman detail sendiri (/fitur/<nama>) dan tampil di mega menu Fitur. Fitur berstatus “Segera hadir” diberi label itu di situs.',
   }),
   step({
     id: 'features-order',
@@ -1161,8 +1198,10 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: DRAG,
     titleEn: 'Order of the features',
     titleId: 'Urutan fitur',
-    bodyEn: 'Drag a row by its handle to reorder. This is the order in the menu and the features overview.',
-    bodyId: 'Seret baris lewat pegangannya untuk mengubah urutan. Urutan ini dipakai di menu dan ringkasan fitur.',
+    bodyEn:
+      'Drag a row by its handle to reorder. This is the order in the menu and the features overview.',
+    bodyId:
+      'Seret baris lewat pegangannya untuk mengubah urutan. Urutan ini dipakai di menu dan ringkasan fitur.',
   }),
   step({
     id: 'solutions',
@@ -1170,12 +1209,13 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: '#nav-solutions',
     titleEn: 'Solutions',
     titleId: 'Solusi',
-    bodyEn: 'Solutions by industry or company size, each with its own page (/solusi/<name>) and a place in the Solutions mega menu.',
-    bodyId: 'Solusi per industri atau skala perusahaan, masing-masing dengan halaman sendiri (/solusi/<nama>) dan tempat di mega menu Solusi.',
+    bodyEn:
+      'Solutions by industry or company size, each with its own page (/solusi/<name>) and a place in the Solutions mega menu.',
+    bodyId:
+      'Solusi per industri atau skala perusahaan, masing-masing dengan halaman sendiri (/solusi/<nama>) dan tempat di mega menu Solusi.',
   }),
 
   // ── Solutions ─────────────────────────────────────────────────────────
-
 
   // ── Inbox ─────────────────────────────────────────────────────────────
   step({
@@ -1254,7 +1294,8 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: '#field-collapsible-_index-0',
     titleEn: 'The solutions menu',
     titleId: 'Menu solusi',
-    bodyEn: 'The name of the solutions menu (“Solutions”). Its content fills itself from Solutions, in their order.',
+    bodyEn:
+      'The name of the solutions menu (“Solutions”). Its content fills itself from Solutions, in their order.',
     bodyId: 'Nama menu solusi (“Solutions”). Isinya terisi otomatis dari Solusi, sesuai urutannya.',
   }),
   step({
@@ -1310,8 +1351,10 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: '#field-collapsible-_index-0',
     titleEn: 'Footer text',
     titleId: 'Teks footer',
-    bodyEn: 'The short text under the logo in the footer. The address, email, phone and social media in the footer come from Site settings.',
-    bodyId: 'Teks singkat di bawah logo di footer. Alamat, email, telepon, dan media sosial di footer diambil dari Pengaturan Situs.',
+    bodyEn:
+      'The short text under the logo in the footer. The address, email, phone and social media in the footer come from Site settings.',
+    bodyId:
+      'Teks singkat di bawah logo di footer. Alamat, email, telepon, dan media sosial di footer diambil dari Pengaturan Situs.',
   }),
   step({
     id: 'footer-columns',
@@ -1336,7 +1379,8 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: '#field-collapsible-_index-2',
     titleEn: 'Copyright',
     titleId: 'Copyright',
-    bodyEn: 'The line at the very bottom of the website. Write {year} and it shows the current year, updated by itself.',
+    bodyEn:
+      'The line at the very bottom of the website. Write {year} and it shows the current year, updated by itself.',
     bodyId: 'Baris paling bawah website. Tulis {year} dan otomatis diganti tahun berjalan.',
   }),
 

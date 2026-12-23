@@ -53,7 +53,11 @@ function parseSave(input: RequestInfo | URL, init?: RequestInit): Save | null {
   const match = /^\/api\/(?:(globals)\/([^/]+)|([^/]+)(?:\/([^/]+))?)$/.exec(url.pathname)
   if (!match) return null
   const [, isGlobal, globalSlug, collectionSlug, id] = match
-  if (!isGlobal && /^(users|payload-preferences|payload-locked-documents|hris-save)$/.test(collectionSlug)) return null
+  if (
+    !isGlobal &&
+    /^(users|payload-preferences|payload-locked-documents|hris-save)$/.test(collectionSlug)
+  )
+    return null
   // Only plain form data: uploads (a file in the body) keep Payload's own request.
   const body = init?.body
   if (!(body instanceof FormData)) return null
@@ -172,7 +176,13 @@ export function SaveProgressProvider({ children }: { children?: ReactNode }) {
 
     /** Runs one save with the progress card and returns what REST would answer. */
     const runSave = async (search: string, body: string, publish: boolean): Promise<Done> => {
-      const label = publish ? (id ? 'Memublikasikan…' : 'Publishing…') : id ? 'Menyimpan…' : 'Saving…'
+      const label = publish
+        ? id
+          ? 'Memublikasikan…'
+          : 'Publishing…'
+        : id
+          ? 'Menyimpan…'
+          : 'Saving…'
       const mine = ++run
       window.clearTimeout(hideTimer)
       document.body.classList.add(QUIET_CLASS)
@@ -186,14 +196,17 @@ export function SaveProgressProvider({ children }: { children?: ReactNode }) {
       const finish = (next: Toast) => {
         if (mine !== run) return
         setToast(next)
-        hideTimer = window.setTimeout(() => {
-          setToast(null)
-          // Payload's own "Updated successfully" toast is still queued behind
-          // ours: close it too, or it would pop up once ours is gone.
-          payloadToast.dismiss()
-          // Let its exit animation finish while it's still hidden.
-          hideTimer = window.setTimeout(() => document.body.classList.remove(QUIET_CLASS), 600)
-        }, next.kind === 'error' ? 6000 : 4000)
+        hideTimer = window.setTimeout(
+          () => {
+            setToast(null)
+            // Payload's own "Updated successfully" toast is still queued behind
+            // ours: close it too, or it would pop up once ours is gone.
+            payloadToast.dismiss()
+            // Let its exit animation finish while it's still hidden.
+            hideTimer = window.setTimeout(() => document.body.classList.remove(QUIET_CLASS), 600)
+          },
+          next.kind === 'error' ? 6000 : 4000,
+        )
       }
 
       try {
@@ -203,9 +216,15 @@ export function SaveProgressProvider({ children }: { children?: ReactNode }) {
           show('saved', 100)
           // Let the full bar show before the result replaces it.
           await new Promise((r) => window.setTimeout(r, 300))
-          finish({ kind: 'success', message: answer.message || (id ? 'Berhasil disimpan.' : 'Updated successfully.') })
+          finish({
+            kind: 'success',
+            message: answer.message || (id ? 'Berhasil disimpan.' : 'Updated successfully.'),
+          })
         } else {
-          finish({ kind: 'error', message: answer.errors?.[0]?.message || answer.message || `HTTP ${result.status}` })
+          finish({
+            kind: 'error',
+            message: answer.errors?.[0]?.message || answer.message || `HTTP ${result.status}`,
+          })
         }
         return result
       } catch (error) {
@@ -234,7 +253,12 @@ export function SaveProgressProvider({ children }: { children?: ReactNode }) {
     const onMessage = async (event: MessageEvent) => {
       if (event.data?.type !== STUDIO_SAVE) return
       const frame = document.querySelector<HTMLIFrameElement>('iframe.hris-visual__frame')
-      if (!frame || event.source !== frame.contentWindow || new URL(frame.src).origin !== event.origin) return
+      if (
+        !frame ||
+        event.source !== frame.contentWindow ||
+        new URL(frame.src).origin !== event.origin
+      )
+        return
       const { requestId, search, body, publish } = event.data as {
         requestId: string
         search: string
@@ -252,10 +276,18 @@ export function SaveProgressProvider({ children }: { children?: ReactNode }) {
       }
       reply({ type: STUDIO_SAVE_ACCEPTED })
       try {
-        const result = await runSave(search.startsWith('?') ? search : `?${search}`, body, Boolean(publish))
+        const result = await runSave(
+          search.startsWith('?') ? search : `?${search}`,
+          body,
+          Boolean(publish),
+        )
         reply({ type: STUDIO_SAVE_DONE, status: result.status, body: result.body })
       } catch (error) {
-        reply({ type: STUDIO_SAVE_DONE, status: 0, body: { errors: [{ message: (error as Error).message }] } })
+        reply({
+          type: STUDIO_SAVE_DONE,
+          status: 0,
+          body: { errors: [{ message: (error as Error).message }] },
+        })
       }
     }
     window.addEventListener('message', onMessage)
@@ -307,7 +339,9 @@ export function SaveProgressProvider({ children }: { children?: ReactNode }) {
                 >
                   <span style={{ width: `${toast.pct}%` }} />
                 </span>
-                <span className="hris-toast__stage">{STAGE_TEXT[toast.stage][id ? 'id' : 'en']}</span>
+                <span className="hris-toast__stage">
+                  {STAGE_TEXT[toast.stage][id ? 'id' : 'en']}
+                </span>
               </>
             )}
           </span>

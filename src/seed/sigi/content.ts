@@ -101,7 +101,8 @@ export const MOBILE_SUBSECTIONS = [
   {
     eyebrow: '02 · Pengajuan',
     title: 'Semua pengajuan, satu tempat',
-    problem: 'Pengajuan cuti, lembur, dinas luar, dan koreksi absen tercecer di chat WhatsApp dan formulir kertas.',
+    problem:
+      'Pengajuan cuti, lembur, dinas luar, dan koreksi absen tercecer di chat WhatsApp dan formulir kertas.',
     solution:
       'Karyawan mengajukan sendiri dari satu beranda yang bersih, lengkap dengan riwayat status dan sisa kuota cuti real-time.',
     caseStudy:
@@ -124,7 +125,8 @@ export const MOBILE_SUBSECTIONS = [
   {
     eyebrow: '03 · Approval',
     title: 'Approval dalam satu ketukan',
-    problem: 'Atasan sering menunda persetujuan karena malas membuka dashboard desktop yang lambat dan rumit.',
+    problem:
+      'Atasan sering menunda persetujuan karena malas membuka dashboard desktop yang lambat dan rumit.',
     solution:
       'Seluruh antrean persetujuan tim masuk ke satu kotak masuk ringkas agar keputusan cepat dan tercatat rapi di Sigi HR.',
     caseStudy:
@@ -522,18 +524,48 @@ export const COMPARISON_GROUPS = [
     rows: [
       { feature: 'Resume Screening deterministik 9 metrik', ats: true, hris: false, suite: true },
       { feature: 'Filter kualitas & red flags otomatis', ats: true, hris: false, suite: true },
-      { feature: 'Preset level posisi & aturan wajib (knock-out)', ats: true, hris: false, suite: true },
-      { feature: 'Background Check & sentimen (Consent UU PDP)', ats: 'Add-on', hris: false, suite: 'Bundling' },
+      {
+        feature: 'Preset level posisi & aturan wajib (knock-out)',
+        ats: true,
+        hris: false,
+        suite: true,
+      },
+      {
+        feature: 'Background Check & sentimen (Consent UU PDP)',
+        ats: 'Add-on',
+        hris: false,
+        suite: 'Bundling',
+      },
       { feature: 'Unlimited lowongan aktif', ats: true, hris: false, suite: true },
     ],
   },
   {
     group: 'Operasional HR Harian (Sigi HR)',
     rows: [
-      { feature: 'Database, profil & hak akses berbasis peran', ats: false, hris: true, suite: true },
-      { feature: 'Shift, jadwal kerja, kebijakan cuti & hari libur', ats: false, hris: true, suite: true },
-      { feature: 'Cuti, lembur, dinas luar/WFH & approval berjenjang', ats: false, hris: true, suite: true },
-      { feature: 'Penggajian HR, slip gaji online, PPh 21 & BPJS', ats: false, hris: true, suite: true },
+      {
+        feature: 'Database, profil & hak akses berbasis peran',
+        ats: false,
+        hris: true,
+        suite: true,
+      },
+      {
+        feature: 'Shift, jadwal kerja, kebijakan cuti & hari libur',
+        ats: false,
+        hris: true,
+        suite: true,
+      },
+      {
+        feature: 'Cuti, lembur, dinas luar/WFH & approval berjenjang',
+        ats: false,
+        hris: true,
+        suite: true,
+      },
+      {
+        feature: 'Penggajian HR, slip gaji online, PPh 21 & BPJS',
+        ats: false,
+        hris: true,
+        suite: true,
+      },
       { feature: 'Penilaian kinerja karyawan', ats: false, hris: 'Add-on', suite: true },
       { feature: 'Dokumen digital & pengumuman perusahaan', ats: false, hris: true, suite: true },
     ],
@@ -541,18 +573,38 @@ export const COMPARISON_GROUPS = [
   {
     group: 'Aplikasi Karyawan (Sigi Mobile)',
     rows: [
-      { feature: 'Absensi wajah on-device (foto tidak disimpan)', ats: false, hris: true, suite: true },
+      {
+        feature: 'Absensi wajah on-device (foto tidak disimpan)',
+        ats: false,
+        hris: true,
+        suite: true,
+      },
       { feature: 'Anti-Fake GPS & antrean absen offline', ats: false, hris: true, suite: true },
       { feature: 'Pengajuan mandiri & approval satu ketukan', ats: false, hris: true, suite: true },
-      { feature: 'Push notifikasi, profil & keamanan biometrik/PIN', ats: false, hris: true, suite: true },
+      {
+        feature: 'Push notifikasi, profil & keamanan biometrik/PIN',
+        ats: false,
+        hris: true,
+        suite: true,
+      },
     ],
   },
   {
     group: 'Keamanan & Layanan',
     rows: [
       { feature: 'Layanan onboarding & panduan setup gratis', ats: true, hris: true, suite: true },
-      { feature: 'Integrasi otomatis pelamar → karyawan aktif', ats: false, hris: false, suite: true },
-      { feature: 'Diskon volume (>100 karyawan hingga 20%)', ats: 'Custom', hris: true, suite: true },
+      {
+        feature: 'Integrasi otomatis pelamar → karyawan aktif',
+        ats: false,
+        hris: false,
+        suite: true,
+      },
+      {
+        feature: 'Diskon volume (>100 karyawan hingga 20%)',
+        ats: 'Custom',
+        hris: true,
+        suite: true,
+      },
     ],
   },
 ]
@@ -582,7 +634,8 @@ export const STEPS = [
     label: '01 · Problem',
     accent: 'text-accent-orange',
     bgPastel: 'bg-tint-peach border-accent-orange/30',
-    ringActive: 'border-accent-orange bg-tint-peach shadow-[0_18px_48px_-28px_rgba(242,115,59,0.45)]',
+    ringActive:
+      'border-accent-orange bg-tint-peach shadow-[0_18px_48px_-28px_rgba(242,115,59,0.45)]',
     title: 'Tsunami CV & bias format saat lowongan dibuka',
     body: 'HR harus membaca ratusan bundel CV satu per satu. Kandidat berkualitas sering terlewat karena layout kreatif, sementara keyword stuffing justru lolos.',
   },
@@ -704,50 +757,50 @@ export const HOME_FAQS = [
 
 export const PRIVACY_SECTIONS = [
   {
-    "heading": "1. Data yang Diproses per Produk",
-    "body": "- Sigi ATS: dokumen CV/resume, identitas kontak pelamar, riwayat pendidikan & pekerjaan, skor evaluasi berbasis kriteria lowongan, serta catatan persetujuan ( consent) dan temuan indikatif Background Check dari sumber publik.\n- Sigi HR: database profil karyawan, jadwal shift, riwayat cuti, lembur, dinas luar/WFH, dokumen kepegawaian digital, data penilaian kinerja, serta komponen slip gaji dan ringkasan PPh 21 / BPJS.\n- Sigi Mobile: lokasi kerja saat check-in/check-out (validasi radius kantor), verifikasi kehadiran wajah secara lokal di perangkat (foto wajah tidak disimpan), serta riwayat pengajuan dan persetujuan."
+    heading: '1. Data yang Diproses per Produk',
+    body: '- Sigi ATS: dokumen CV/resume, identitas kontak pelamar, riwayat pendidikan & pekerjaan, skor evaluasi berbasis kriteria lowongan, serta catatan persetujuan ( consent) dan temuan indikatif Background Check dari sumber publik.\n- Sigi HR: database profil karyawan, jadwal shift, riwayat cuti, lembur, dinas luar/WFH, dokumen kepegawaian digital, data penilaian kinerja, serta komponen slip gaji dan ringkasan PPh 21 / BPJS.\n- Sigi Mobile: lokasi kerja saat check-in/check-out (validasi radius kantor), verifikasi kehadiran wajah secara lokal di perangkat (foto wajah tidak disimpan), serta riwayat pengajuan dan persetujuan.',
   },
   {
-    "heading": "2. Persetujuan Kandidat & Verifikasi Manusia",
-    "body": "Pada Sigi ATS, pemeriksaan jejak digital kandidat hanya dirancang berjalan setelah kandidat menyetujui tautan persetujuan resmi. Seluruh skor screening maupun temuan Background Check bersifat pendukung keputusan dan wajib ditinjau oleh manusia (tim HR)."
+    heading: '2. Persetujuan Kandidat & Verifikasi Manusia',
+    body: 'Pada Sigi ATS, pemeriksaan jejak digital kandidat hanya dirancang berjalan setelah kandidat menyetujui tautan persetujuan resmi. Seluruh skor screening maupun temuan Background Check bersifat pendukung keputusan dan wajib ditinjau oleh manusia (tim HR).',
   },
   {
-    "heading": "3. Keamanan Akses & Pemrosesan Lokal",
-    "body": "Akses ke data kandidat dan karyawan dibatasi menggunakan hak akses berbasis peran (HR, atasan, dan karyawan). Pada Sigi Mobile, verifikasi wajah diproses langsung di perangkat pengguna dan aplikasi mendukung kunci biometrik (Face ID / sidik jari) maupun PIN."
+    heading: '3. Keamanan Akses & Pemrosesan Lokal',
+    body: 'Akses ke data kandidat dan karyawan dibatasi menggunakan hak akses berbasis peran (HR, atasan, dan karyawan). Pada Sigi Mobile, verifikasi wajah diproses langsung di perangkat pengguna dan aplikasi mendukung kunci biometrik (Face ID / sidik jari) maupun PIN.',
   },
   {
-    "heading": "4. Retensi, Masa Uji Coba & Penghapusan Data",
-    "body": "Untuk masa demo atau uji coba ekosistem, perusahaan dapat meminta perjanjian kerahasiaan & pemrosesan data (NDA / DPA). Jika setelah masa uji coba perusahaan memutuskan tidak berlangganan, seluruh dokumen uji dapat dihapus secara permanen (hard delete) atas permintaan tertulis."
+    heading: '4. Retensi, Masa Uji Coba & Penghapusan Data',
+    body: 'Untuk masa demo atau uji coba ekosistem, perusahaan dapat meminta perjanjian kerahasiaan & pemrosesan data (NDA / DPA). Jika setelah masa uji coba perusahaan memutuskan tidak berlangganan, seluruh dokumen uji dapat dihapus secara permanen (hard delete) atas permintaan tertulis.',
   },
   {
-    "heading": "5. Hak Subjek Data & Kontak Privasi",
-    "body": "Kandidat maupun karyawan berhak mengajukan permintaan akses, perbaikan, atau penghapusan data pribadi melalui perusahaan pengguna sebagai pengendali data, atau menghubungi tim kami di halo@sigihr.tech dan WhatsApp +62 857-1437-1106."
-  }
+    heading: '5. Hak Subjek Data & Kontak Privasi',
+    body: 'Kandidat maupun karyawan berhak mengajukan permintaan akses, perbaikan, atau penghapusan data pribadi melalui perusahaan pengguna sebagai pengendali data, atau menghubungi tim kami di halo@sigihr.tech dan WhatsApp +62 857-1437-1106.',
+  },
 ]
 
 export const TERMS_SECTIONS = [
   {
-    "heading": "1. Cakupan Layanan & Masa Uji Coba",
-    "body": "Pengguna dapat mencoba ekosistem Sigi ATS, Sigi HR, dan Sigi Mobile secara terpisah maupun dalam paket Sigi Suite sesuai jadwal demo dan ketentuan uji coba yang disepakati bersama tim Sigi."
+    heading: '1. Cakupan Layanan & Masa Uji Coba',
+    body: 'Pengguna dapat mencoba ekosistem Sigi ATS, Sigi HR, dan Sigi Mobile secara terpisah maupun dalam paket Sigi Suite sesuai jadwal demo dan ketentuan uji coba yang disepakati bersama tim Sigi.',
   },
   {
-    "heading": "2. Kewenangan & Legalitas Data",
-    "body": "Perusahaan pengguna bertanggung jawab memastikan bahwa setiap dokumen CV kandidat, data karyawan, maupun permintaan Background Check diunggah dan diproses atas dasar kewenangan serta persetujuan yang sah sesuai peraturan perundang-undangan yang berlaku di Indonesia."
+    heading: '2. Kewenangan & Legalitas Data',
+    body: 'Perusahaan pengguna bertanggung jawab memastikan bahwa setiap dokumen CV kandidat, data karyawan, maupun permintaan Background Check diunggah dan diproses atas dasar kewenangan serta persetujuan yang sah sesuai peraturan perundang-undangan yang berlaku di Indonesia.',
   },
   {
-    "heading": "3. Keputusan Rekrutmen & Operasional HR",
-    "body": "Skor resume, penanda risiko, hasil Background Check di Sigi ATS, serta ringkasan kehadiran/penggajian di Sigi HR dan Sigi Mobile berfungsi sebagai alat bantu keputusan. Keputusan akhir ketenagakerjaan sepenuhnya menjadi tanggung jawab manajemen perusahaan pengguna."
+    heading: '3. Keputusan Rekrutmen & Operasional HR',
+    body: 'Skor resume, penanda risiko, hasil Background Check di Sigi ATS, serta ringkasan kehadiran/penggajian di Sigi HR dan Sigi Mobile berfungsi sebagai alat bantu keputusan. Keputusan akhir ketenagakerjaan sepenuhnya menjadi tanggung jawab manajemen perusahaan pengguna.',
   },
   {
-    "heading": "4. Kalkulator HR Gratis",
-    "body": "Seluruh kalkulator pada halaman /tools disediakan sebagai estimasi awal berbasis rumus umum dan acuan regulasi ketenagakerjaan Indonesia, bukan sebagai nasihat hukum atau pajak resmi."
+    heading: '4. Kalkulator HR Gratis',
+    body: 'Seluruh kalkulator pada halaman /tools disediakan sebagai estimasi awal berbasis rumus umum dan acuan regulasi ketenagakerjaan Indonesia, bukan sebagai nasihat hukum atau pajak resmi.',
   },
   {
-    "heading": "5. Langganan, Diskon Volume & Perubahan Ketentuan",
-    "body": "Tarif berlangganan, kuota CV, ketentuan diskon volume di atas 100 karyawan, dan syarat pembayaran diatur secara rinci dalam penawaran resmi (Order Form / perjanjian kerja sama) saat perusahaan beralih ke paket berbayar."
+    heading: '5. Langganan, Diskon Volume & Perubahan Ketentuan',
+    body: 'Tarif berlangganan, kuota CV, ketentuan diskon volume di atas 100 karyawan, dan syarat pembayaran diatur secara rinci dalam penawaran resmi (Order Form / perjanjian kerja sama) saat perusahaan beralih ke paket berbayar.',
   },
   {
-    "heading": "6. Kontak Resmi",
-    "body": "Pertanyaan mengenai syarat dan ketentuan ini dapat dikirim melalui halo@sigihr.tech atau WhatsApp +62 857-1437-1106."
-  }
+    heading: '6. Kontak Resmi',
+    body: 'Pertanyaan mengenai syarat dan ketentuan ini dapat dikirim melalui halo@sigihr.tech atau WhatsApp +62 857-1437-1106.',
+  },
 ]

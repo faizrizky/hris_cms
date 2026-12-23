@@ -214,8 +214,6 @@
   background: transparent;
 }
 
-
-
 /* Let the tab corners reach outside an open group — but only once it is
    fully open: while it animates (rah-animating) or is closed, the content
    stays clipped so items don't spill over the next group. */
@@ -337,7 +335,8 @@ aside.nav .nav__scroll {
 
 .nav__foot {
   flex: none;
-  padding: 6px var(--nav-padding-inline-end, var(--gutter-h)) 16px var(--nav-padding-inline-start, var(--gutter-h));
+  padding: 6px var(--nav-padding-inline-end, var(--gutter-h)) 16px
+    var(--nav-padding-inline-start, var(--gutter-h));
 }
 
 .nav--rail .nav__foot {

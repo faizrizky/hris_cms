@@ -81,7 +81,9 @@ export function UploadLimitsProvider({ children }: { children?: ReactNode }) {
       if (!big) {
         lastError.current = null
         document.querySelectorAll(`[${ERROR}]`).forEach((el) => el.remove())
-        document.querySelectorAll('.hris-dropzone--refused').forEach((el) => el.classList.remove('hris-dropzone--refused'))
+        document
+          .querySelectorAll('.hris-dropzone--refused')
+          .forEach((el) => el.classList.remove('hris-dropzone--refused'))
         return false
       }
       const message = text.current.tooBig(big.name, toMb(big.size), toMb(limitFor(big)))
@@ -90,14 +92,17 @@ export function UploadLimitsProvider({ children }: { children?: ReactNode }) {
       document.querySelectorAll(`[${ERROR}]`).forEach((el) => {
         el.textContent = message
       })
-      document.querySelectorAll('.dropzone').forEach((el) => el.classList.add('hris-dropzone--refused'))
+      document
+        .querySelectorAll('.dropzone')
+        .forEach((el) => el.classList.add('hris-dropzone--refused'))
       return true
     }
 
     // Before Payload sees it: capture phase, on the document.
     const onChange = (e: Event) => {
       const input = e.target
-      if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.files?.length) return
+      if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.files?.length)
+        return
       if (refuse([...input.files])) {
         e.stopImmediatePropagation()
         input.value = ''

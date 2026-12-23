@@ -3,9 +3,26 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
 
 jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: TruffleHog (rahasia yang masih hidup di riwayat git)
+        run: docker run --rm -v "$PWD:/repo" trufflesecurity/trufflehog:3.100.1@sha256:9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452 git file:///repo --results=verified --fail --no-update
+      - name: Semgrep
+        run: |
+          pipx install semgrep==1.188.0
+          semgrep scan --error --metrics=off --config p/javascript --config p/typescript \
+            --config p/secrets --config p/github-actions --config p/dockerfile .
+      - name: Trivy (paket rentan HIGH/CRITICAL yang sudah ada tambalannya)
+        run: >-
+          docker run --rm -v "$PWD:/src" aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 fs --scanners vuln
+          --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /src
+
   verify:
     runs-on: ubuntu-latest
     env:
@@ -26,8 +43,8 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -38,3 +55,17 @@ jobs:
       - run: npm test
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
+      - name: Uji server yang dibangun (migrasi, API, axe, Lighthouse, k6)
+        run: |
+          npm run migrate
+          npm run start &
+          timeout 90 bash -c 'until curl -sf http://localhost:3001/admin/login >/dev/null; do sleep 2; done'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3001/api/users)" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3001/api/pages)" = 200
+          # Database baru dialihkan ke "buat akun pertama"; akun sekali pakai ini membuat halaman login yang diuji.
+          curl -sf -o /dev/null -X POST http://localhost:3001/api/users/first-register -H 'Content-Type: application/json' -H 'Origin: http://localhost:3001' -d '{"email":"ci@example.com","password":"Ci-Uji-Sementara-2026!","confirm-password":"Ci-Uji-Sementara-2026!","name":"CI","roles":["admin"]}'
+          npx --yes @axe-core/cli@4.14.1 http://localhost:3001/admin/login --exit --load-delay 3000 --chromedriver-path "$CHROMEWEBDRIVER/chromedriver"
+          npx --yes lighthouse@13.9.1 http://localhost:3001/admin/login --quiet --output=json --output-path=lh.json --chrome-flags="--headless=new --no-sandbox"
+          node -e 'const c=require("./lh.json").categories; console.log(Object.fromEntries(Object.entries(c).map(([k,v])=>[k,v.score]))); process.exit(c.accessibility.score>=0.9?0:1)'
+          printf '%s\n' 'import http from "k6/http";' 'export const options={vus:5,duration:"20s",thresholds:{http_req_failed:["rate<0.01"],http_req_duration:["p(95)<2000"]}};' 'export default function(){http.get("http://localhost:3001/api/pages");}' \
+            | docker run --rm -i --network host grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276 run -q -

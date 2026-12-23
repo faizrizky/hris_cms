@@ -106,7 +106,9 @@ const CANONICAL = new Map([
 
 /** The row with measurement keys renamed to their canonical spelling. */
 const normalize = (row: Row): Row =>
-  Object.fromEntries(Object.entries(row).map(([key, value]) => [CANONICAL.get(key.toLowerCase()) ?? key, value]))
+  Object.fromEntries(
+    Object.entries(row).map(([key, value]) => [CANONICAL.get(key.toLowerCase()) ?? key, value]),
+  )
 
 const DIMENSIONS = {
   url: /^url$/i,
@@ -123,7 +125,8 @@ type Dimension = keyof typeof DIMENSIONS
 
 function dim(row: Row, name: Dimension): string {
   for (const [key, value] of Object.entries(row)) {
-    if (!METRIC_KEYS.has(key.toLowerCase()) && DIMENSIONS[name].test(key) && value) return String(value)
+    if (!METRIC_KEYS.has(key.toLowerCase()) && DIMENSIONS[name].test(key) && value)
+      return String(value)
   }
   return ''
 }
@@ -155,7 +158,9 @@ type Parsed = {
 
 function parse(blocks: MetricBlock[]): Parsed {
   const by = (name: string) =>
-    (blocks.find((b) => b.metricName?.toLowerCase() === name.toLowerCase())?.information ?? []).map(normalize)
+    (blocks.find((b) => b.metricName?.toLowerCase() === name.toLowerCase())?.information ?? []).map(
+      normalize,
+    )
   const traffic = by('Traffic')
   const bySplit = new Map(traffic.map((r) => [splitKey(r), num(r.totalSessionCount)]))
   return {
@@ -166,7 +171,12 @@ function parse(blocks: MetricBlock[]): Parsed {
   }
 }
 
-function rank(rows: Row[], name: Dimension, clean: (v: string) => string = (v) => v, limit = 8): Ranked[] {
+function rank(
+  rows: Row[],
+  name: Dimension,
+  clean: (v: string) => string = (v) => v,
+  limit = 8,
+): Ranked[] {
   const totals = new Map<string, number>()
   for (const row of rows) {
     const label = clean(dim(row, name)) || '—'
@@ -180,7 +190,12 @@ function rank(rows: Row[], name: Dimension, clean: (v: string) => string = (v) =
 }
 
 /** Sessions-weighted mean of `key` over metric rows (joined to traffic by split). */
-function weightedMean(p: Parsed, rows: Row[], key: string, filter?: (row: Row) => boolean): number | null {
+function weightedMean(
+  p: Parsed,
+  rows: Row[],
+  key: string,
+  filter?: (row: Row) => boolean,
+): number | null {
   let total = 0
   let weight = 0
   for (const row of rows) {
@@ -202,13 +217,19 @@ function insight(p: Parsed, name: string): Insight | null {
     sessions += count
     withMetric += (count * num(row.sessionsWithMetricPercentage)) / 100
   }
-  return sessions ? { percent: (withMetric / sessions) * 100, sessions: Math.round(withMetric) } : null
+  return sessions
+    ? { percent: (withMetric / sessions) * 100, sessions: Math.round(withMetric) }
+    : null
 }
 
 const users = (p: Parsed) => p.traffic.reduce((s, r) => s + num(r.distinctUserCount), 0)
 
 /** Builds the dashboard from the three requests (the 2nd and 3rd may be missing). */
-export function buildStats(main: MetricBlock[], tech?: MetricBlock[], acq?: MetricBlock[]): ClarityResult {
+export function buildStats(
+  main: MetricBlock[],
+  tech?: MetricBlock[],
+  acq?: MetricBlock[],
+): ClarityResult {
   const p = parse(main)
   if (p.sessions === 0) return { status: 'empty' }
   const t = tech ? parse(tech) : null
@@ -384,7 +405,8 @@ export async function getClarityStats(): Promise<ClarityResult> {
   const saved = fresh?.tech && fresh.acq ? null : await readLast<Details>(LAST_DETAILS)
   const tech = fresh?.tech ?? saved?.tech
   const acq = fresh?.acq ?? saved?.acq
-  const detailsAt = fresh?.tech && fresh.acq ? fresh.fetchedAt : (saved?.fetchedAt ?? fresh?.fetchedAt)
+  const detailsAt =
+    fresh?.tech && fresh.acq ? fresh.fetchedAt : (saved?.fetchedAt ?? fresh?.fetchedAt)
   const result = buildStats(main, tech, acq)
   return result.status === 'ok' ? { ...result, fetchedAt, detailsAt, stale } : result
 }

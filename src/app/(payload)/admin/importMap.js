@@ -17,6 +17,7 @@ import { TutorialStepsEditor as TutorialStepsEditor_740e7e67761f84d3850a5ea1da12
 import { HrisNav as HrisNav_cfe08a9f83a5ff15c3824a1257bb3766 } from '../../../components/admin/nav/HrisNav'
 import { Icon as Icon_dfe4008080d895d460898c3a6155e9ba } from '../../../components/admin/Icon'
 import { Logo as Logo_91a09b539d3c86b0aebf520e7564ce08 } from '../../../components/admin/Logo'
+import { LoginLandmarks as LoginLandmarks_db20f0975766dd4fc29fc22bbd651ab3 } from '../../../components/admin/LoginLandmarks'
 import { PasswordRevealProvider as PasswordRevealProvider_655eb28e21bff48b103452f82d4670db } from '../../../components/admin/PasswordReveal'
 import { DrawerBreadcrumbsProvider as DrawerBreadcrumbsProvider_6e9713ad596daa1c735620b384e54755 } from '../../../components/admin/DrawerBreadcrumbs'
 import { PageSkeletonProvider as PageSkeletonProvider_80ffe43b4688d8994a838646f576a7b0 } from '../../../components/admin/PageSkeleton'
@@ -31,7 +32,6 @@ import { MediaNamesProvider as MediaNamesProvider_7334bec1d083369e67567d95aef9b8
 import { DocumentLockNamesProvider as DocumentLockNamesProvider_d4086420fab5ac17b9999bdfb8ced8b6 } from '../../../components/admin/DocumentLockNames'
 import { SaveProgressProvider as SaveProgressProvider_7afde912eebf3da11b20fbdc876d592c } from '../../../components/admin/SaveProgress'
 import { TutorialProvider as TutorialProvider_9c55c7c07c91684ff639c1b430adf718 } from '../../../components/admin/tutorial/TutorialProvider'
-import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 import { StatsDashboard as StatsDashboard_02957e108870d4d62b84242af16991cf } from '../../../components/admin/StatsDashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -56,6 +56,7 @@ export const importMap = {
   "/components/admin/nav/HrisNav#HrisNav": HrisNav_cfe08a9f83a5ff15c3824a1257bb3766,
   "/components/admin/Icon#Icon": Icon_dfe4008080d895d460898c3a6155e9ba,
   "/components/admin/Logo#Logo": Logo_91a09b539d3c86b0aebf520e7564ce08,
+  "/components/admin/LoginLandmarks#LoginLandmarks": LoginLandmarks_db20f0975766dd4fc29fc22bbd651ab3,
   "/components/admin/PasswordReveal#PasswordRevealProvider": PasswordRevealProvider_655eb28e21bff48b103452f82d4670db,
   "/components/admin/DrawerBreadcrumbs#DrawerBreadcrumbsProvider": DrawerBreadcrumbsProvider_6e9713ad596daa1c735620b384e54755,
   "/components/admin/PageSkeleton#PageSkeletonProvider": PageSkeletonProvider_80ffe43b4688d8994a838646f576a7b0,
@@ -70,7 +71,6 @@ export const importMap = {
   "/components/admin/DocumentLockNames#DocumentLockNamesProvider": DocumentLockNamesProvider_d4086420fab5ac17b9999bdfb8ced8b6,
   "/components/admin/SaveProgress#SaveProgressProvider": SaveProgressProvider_7afde912eebf3da11b20fbdc876d592c,
   "/components/admin/tutorial/TutorialProvider#TutorialProvider": TutorialProvider_9c55c7c07c91684ff639c1b430adf718,
-  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,
   "/components/admin/StatsDashboard#StatsDashboard": StatsDashboard_02957e108870d4d62b84242af16991cf,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

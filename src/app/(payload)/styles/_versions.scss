@@ -202,7 +202,8 @@
 }
 
 /* Nothing on this side (e.g. the field didn't exist yet). */
-.field-diff-content > :not(:has(img, svg, [data-match-type], .upload-diff, .relationship-diff)):not(
+.field-diff-content
+  > :not(:has(img, svg, [data-match-type], .upload-diff, .relationship-diff)):not(
     :has(:is(p, span, div, li, pre):not(:empty))
   )::before {
   content: '—';

@@ -10,10 +10,13 @@ const STABLE_ID = /^[a-z][\w-]*$/i
 // Not aria-label or title: they follow the interface language.
 const STABLE_ATTRS = ['data-hris-tab', 'data-tour', 'data-testid', 'name']
 // State classes come and go (active, open, hover…): never part of a selector.
-const STATE_CLASS = /(^|[-_])(active|open|opened|visible|hidden|hover|focus|selected|disabled|ready|loading|is|has|show)(?=$|[-_])/i
+const STATE_CLASS =
+  /(^|[-_])(active|open|opened|visible|hidden|hover|focus|selected|disabled|ready|loading|is|has|show)(?=$|[-_])/i
 
 function cssEscape(value: string) {
-  return typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(value) : value.replace(/["\\]/g, '\\$&')
+  return typeof CSS !== 'undefined' && CSS.escape
+    ? CSS.escape(value)
+    : value.replace(/["\\]/g, '\\$&')
 }
 
 /** CSS-module class names (`_PuckCanvas-inner_zw9iy_34`) keep their readable part only. */
@@ -30,7 +33,9 @@ function ownSelector(el: Element): string[] {
     const value = el.getAttribute(attr)
     if (value && value.length <= 60) options.push(`${el.localName}[${attr}="${cssEscape(value)}"]`)
   }
-  const classes = [...el.classList].filter((c) => !STATE_CLASS.test(c) && !/\d{3,}/.test(c.replace(/_\d+$/, '')))
+  const classes = [...el.classList].filter(
+    (c) => !STATE_CLASS.test(c) && !/\d{3,}/.test(c.replace(/_\d+$/, '')),
+  )
   if (classes.length) options.push(classes.slice(0, 2).map(classSelector).join(''))
   return options
 }
@@ -56,7 +61,9 @@ export function uniqueSelector(el: Element, root: ParentNode = document): string
     // Otherwise pin it down among its siblings and go up a level.
     const parent: Element | null = node.parentElement
     const base = own.at(-1) ?? node.localName
-    const siblings = parent ? [...parent.children].filter((c) => c.localName === node!.localName) : []
+    const siblings = parent
+      ? [...parent.children].filter((c) => c.localName === node!.localName)
+      : []
     const nth = siblings.length > 1 ? `:nth-of-type(${siblings.indexOf(node) + 1})` : ''
     parts.unshift(own.length ? base : `${node.localName}${nth}`)
     node = parent

@@ -72,7 +72,12 @@ export function TutorialChooser({
       <div className="hris-tour-chooser__card">
         <div className="hris-tour__meta">
           <span className="hris-tour__badge">{t.tour}</span>
-          <button type="button" className="hris-tour-chooser__close" onClick={onClose} aria-label={t.cancel}>
+          <button
+            type="button"
+            className="hris-tour-chooser__close"
+            onClick={onClose}
+            aria-label={t.cancel}
+          >
             <svg viewBox="0 0 24 24" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
@@ -82,7 +87,12 @@ export function TutorialChooser({
           {t.chooseTitle}
         </h2>
         <p className="hris-tour-chooser__help">{t.chooseHelp}</p>
-        <button ref={firstRef} type="button" className="hris-tour-chooser__all" onClick={() => onPick(null)}>
+        <button
+          ref={firstRef}
+          type="button"
+          className="hris-tour-chooser__all"
+          onClick={() => onPick(null)}
+        >
           <span>{t.partAll}</span>
           <span className="hris-tour-chooser__count">{t.count(steps.length)}</span>
         </button>
@@ -95,7 +105,9 @@ export function TutorialChooser({
                 onClick={() => onPick(part.id)}
               >
                 <span className="hris-tour-chooser__label">{part.label}</span>
-                {part.id === here ? <span className="hris-tour-chooser__here">{t.partHere}</span> : null}
+                {part.id === here ? (
+                  <span className="hris-tour-chooser__here">{t.partHere}</span>
+                ) : null}
                 <span className="hris-tour-chooser__count">{t.count(part.count)}</span>
               </button>
             </li>

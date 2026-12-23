@@ -26,7 +26,12 @@ export const RequestsBoardBlock: Block = {
         { name: 'status', type: 'text', maxLength: 30 },
       ],
     },
-    { name: 'doneLabel', type: 'text', maxLength: 30, admin: { description: 'Status yang dianggap selesai, mis. Disetujui.' } },
+    {
+      name: 'doneLabel',
+      type: 'text',
+      maxLength: 30,
+      admin: { description: 'Status yang dianggap selesai, mis. Disetujui.' },
+    },
     { name: 'stripTitle', type: 'text', maxLength: 100 },
     textListField('stripItems', 'Baris ringkasan', 6),
   ],

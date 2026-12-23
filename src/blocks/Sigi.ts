@@ -16,11 +16,17 @@ const select = (name: string, values: string[]): Field => ({
   options: values.map((value) => ({ label: value, value })),
 })
 
-const list = (name: string, fields: Field[], maxRows = 12): Field => ({ name, type: 'array', maxRows, fields })
+const list = (name: string, fields: Field[], maxRows = 12): Field => ({
+  name,
+  type: 'array',
+  maxRows,
+  fields,
+})
 
 const TONES = ['sky', 'lavender', 'cyan', 'peach', 'white']
 
-const rowCard = (name: string): Field => list(name, [text('title', 80), text('meta', 80), text('badge', 30)], 8)
+const rowCard = (name: string): Field =>
+  list(name, [text('title', 80), text('meta', 80), text('badge', 30)], 8)
 
 const block = (slug: string, interfaceName: string, label: string, fields: Field[]): Block => ({
   slug,
@@ -133,7 +139,15 @@ export const sigiBlocks: Block[] = [
   block('sigiEstimate', 'SigiEstimateBlock', 'Simulasi biaya', [
     text('anchor', 40),
     sectionHeaderField(),
-    list('plans', [text('name', 60), { name: 'monthlyPerEmployee', type: 'number', min: 0 }, area('description', 200)], 3),
+    list(
+      'plans',
+      [
+        text('name', 60),
+        { name: 'monthlyPerEmployee', type: 'number', min: 0 },
+        area('description', 200),
+      ],
+      3,
+    ),
     buttonsField(1),
   ]),
   block('sigiCompare', 'SigiCompareBlock', 'Tabel perbandingan', [

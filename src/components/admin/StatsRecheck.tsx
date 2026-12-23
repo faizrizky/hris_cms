@@ -7,7 +7,11 @@ import { recheckClarity } from '@/actions/refreshClarity'
 function Submit({ label, busy, disabled }: { label: string; busy: string; disabled: boolean }) {
   const { pending } = useFormStatus()
   return (
-    <button type="submit" className="hris-stats__open hris-stats__recheck" disabled={disabled || pending}>
+    <button
+      type="submit"
+      className="hris-stats__open hris-stats__recheck"
+      disabled={disabled || pending}
+    >
       {pending ? busy : label}
     </button>
   )

@@ -8,5 +8,9 @@ export const ToolsListBlock: Block = {
   slug: 'toolsList',
   interfaceName: 'ToolsListBlock',
   labels: { singular: 'Daftar Kalkulator', plural: 'Daftar Kalkulator' },
-  fields: [{ name: 'anchor', type: 'text', maxLength: 40 }, tagField(), sectionHeaderField({ eyebrow: false })],
+  fields: [
+    { name: 'anchor', type: 'text', maxLength: 40 },
+    tagField(),
+    sectionHeaderField({ eyebrow: false }),
+  ],
 }

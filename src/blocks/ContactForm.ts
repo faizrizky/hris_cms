@@ -14,11 +14,17 @@ export const ContactFormBlock: Block = {
     sectionHeaderField({ eyebrow: false }),
     visualField('panel'),
     { name: 'submitLabel', type: 'text', defaultValue: 'Kirim pengajuan', maxLength: 60 },
-    { name: 'successTitle', type: 'text', defaultValue: 'Terima kasih. Kami hubungi segera.', maxLength: 120 },
+    {
+      name: 'successTitle',
+      type: 'text',
+      defaultValue: 'Terima kasih. Kami hubungi segera.',
+      maxLength: 120,
+    },
     {
       name: 'successMessage',
       type: 'text',
-      defaultValue: 'Tim kami akan menghubungi lewat WhatsApp atau email untuk menjadwalkan demo 30 menit.',
+      defaultValue:
+        'Tim kami akan menghubungi lewat WhatsApp atau email untuk menjadwalkan demo 30 menit.',
       maxLength: 240,
     },
     {

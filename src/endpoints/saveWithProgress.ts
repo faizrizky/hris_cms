@@ -22,8 +22,7 @@ type Body = {
 }
 
 type Event =
-  | { type: 'stage'; stage: 'received' | SaveStage }
-  | { type: 'done'; status: number; body: unknown }
+  { type: 'stage'; stage: 'received' | SaveStage } | { type: 'done'; status: number; body: unknown }
 
 /**
  * POST /api/hris-save — the same save as Payload's REST API (same
@@ -57,7 +56,9 @@ async function save(req: PayloadRequest, body: Body): Promise<{ status: number; 
       select: sanitizeSelectParam(req.query.select),
       unpublishAllLocales: params.unpublishAllLocales,
     })
-    const message = draft ? req.t('version:draftSavedSuccessfully') : req.t('general:updatedSuccessfully')
+    const message = draft
+      ? req.t('version:draftSavedSuccessfully')
+      : req.t('general:updatedSuccessfully')
     return { status: 200, body: { message, result } }
   }
 
@@ -94,7 +95,9 @@ async function save(req: PayloadRequest, body: Body): Promise<{ status: number; 
     select,
     unpublishAllLocales: params.unpublishAllLocales,
   })
-  const message = draft ? req.t('version:draftSavedSuccessfully') : req.t('general:updatedSuccessfully')
+  const message = draft
+    ? req.t('version:draftSavedSuccessfully')
+    : req.t('general:updatedSuccessfully')
   return { status: 200, body: { doc, message } }
 }
 
@@ -113,7 +116,10 @@ export const saveWithProgress: Endpoint = {
     })
     if (!req.user) {
       headers.set('content-type', 'application/json')
-      return Response.json({ errors: [{ message: req.t('error:unauthorized') }] }, { status: 401, headers })
+      return Response.json(
+        { errors: [{ message: req.t('error:unauthorized') }] },
+        { status: 401, headers },
+      )
     }
 
     let body: Body
@@ -130,7 +136,8 @@ export const saveWithProgress: Endpoint = {
     const encoder = new TextEncoder()
     const stream = new ReadableStream<Uint8Array>({
       async start(controller) {
-        const send = (event: Event) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`))
+        const send = (event: Event) =>
+          controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`))
         send({ type: 'stage', stage: 'received' })
         attachProgress(req, body.slug, (stage) => send({ type: 'stage', stage }))
         try {

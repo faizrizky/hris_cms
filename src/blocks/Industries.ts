@@ -17,7 +17,9 @@ export const IndustriesBlock: Block = {
       type: 'relationship',
       relationTo: 'solutions',
       hasMany: true,
-      admin: { description: 'Kosongkan untuk memakai semua solusi yang dicentang "Tampilkan di beranda".' },
+      admin: {
+        description: 'Kosongkan untuk memakai semua solusi yang dicentang "Tampilkan di beranda".',
+      },
     },
   ],
 }

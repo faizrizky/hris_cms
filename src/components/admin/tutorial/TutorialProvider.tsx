@@ -126,9 +126,16 @@ function union(rects: DOMRect[]): Rect {
  */
 function isActive(el: Element) {
   for (let node: Element | null = el, i = 0; node && i < 3; node = node.parentElement, i++) {
-    if ([...node.classList].some((c) => /(--|-is-|^is-)(active|selected|open)(?![a-z])/i.test(c))) return true
-    if (['aria-selected', 'aria-pressed', 'aria-expanded'].some((a) => node!.getAttribute(a) === 'true')) return true
-    if (node.getAttribute('aria-current') && node.getAttribute('aria-current') !== 'false') return true
+    if ([...node.classList].some((c) => /(--|-is-|^is-)(active|selected|open)(?![a-z])/i.test(c)))
+      return true
+    if (
+      ['aria-selected', 'aria-pressed', 'aria-expanded'].some(
+        (a) => node!.getAttribute(a) === 'true',
+      )
+    )
+      return true
+    if (node.getAttribute('aria-current') && node.getAttribute('aria-current') !== 'false')
+      return true
   }
   return false
 }
@@ -145,11 +152,11 @@ const sameRect = (a: Rect | null, b: Rect | null) =>
   a === b ||
   Boolean(
     a &&
-      b &&
-      Math.abs(a.x - b.x) < 1 &&
-      Math.abs(a.y - b.y) < 1 &&
-      Math.abs(a.width - b.width) < 1 &&
-      Math.abs(a.height - b.height) < 1,
+    b &&
+    Math.abs(a.x - b.x) < 1 &&
+    Math.abs(a.y - b.y) < 1 &&
+    Math.abs(a.width - b.width) < 1 &&
+    Math.abs(a.height - b.height) < 1,
   )
 
 /** Where the card goes: below, above, beside the highlight, or centred. */
@@ -163,9 +170,11 @@ function placeCard(rect: Rect | null, w: number, h: number) {
   if (!rect) return { left: clampX((vw - w) / 2), top: clampY((vh - h) / 2) }
   const midX = rect.x + rect.width / 2 - w / 2
   const midY = rect.y + rect.height / 2 - h / 2
-  if (vh - (rect.y + rect.height) >= h + gap + pad) return { left: clampX(midX), top: rect.y + rect.height + gap }
+  if (vh - (rect.y + rect.height) >= h + gap + pad)
+    return { left: clampX(midX), top: rect.y + rect.height + gap }
   if (rect.y >= h + gap + pad) return { left: clampX(midX), top: rect.y - h - gap }
-  if (vw - (rect.x + rect.width) >= w + gap + pad) return { left: rect.x + rect.width + gap, top: clampY(midY) }
+  if (vw - (rect.x + rect.width) >= w + gap + pad)
+    return { left: rect.x + rect.width + gap, top: clampY(midY) }
   if (rect.x >= w + gap + pad) return { left: rect.x - w - gap, top: clampY(midY) }
   // Covers (almost) the whole screen: the card sits at the bottom, over it.
   return { left: clampX((vw - w) / 2), top: vh - h - pad }
@@ -209,17 +218,29 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
 
   const loadTour = useCallback(async (): Promise<Tour | null> => {
     if (!user) return null
-    const res = await fetch(`${api}/globals/tutorial?depth=0`, { credentials: 'include' }).catch(() => null)
+    const res = await fetch(`${api}/globals/tutorial?depth=0`, { credentials: 'include' }).catch(
+      () => null,
+    )
     const data = res?.ok
-      ? ((await res.json()) as { steps?: TutorialStep[]; version?: number; enabled?: boolean; updatedAt?: string })
+      ? ((await res.json()) as {
+          steps?: TutorialStep[]
+          version?: number
+          enabled?: boolean
+          updatedAt?: string
+        })
       : {}
     // Until the settings page is first saved, the default steps run.
-    const steps = Array.isArray(data.steps) && (data.steps.length || data.updatedAt) ? data.steps : DEFAULT_TUTORIAL_STEPS
+    const steps =
+      Array.isArray(data.steps) && (data.steps.length || data.updatedAt)
+        ? data.steps
+        : DEFAULT_TUTORIAL_STEPS
     const roles = user.roles ?? []
     return {
       enabled: data.enabled ?? true,
       version: data.version ?? 1,
-      steps: steps.filter((s) => s.enabled !== false && (!s.roles?.length || s.roles.some((r) => roles.includes(r)))),
+      steps: steps.filter(
+        (s) => s.enabled !== false && (!s.roles?.length || s.roles.some((r) => roles.includes(r))),
+      ),
     }
   }, [api, user])
 
@@ -227,7 +248,8 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
     (section?: string | null) => {
       void loadTour().then((tour) => {
         const steps = tour ? inSection(tour.steps, section) : []
-        if (tour && steps.length) setRun({ ...tour, steps, index: 0, dir: 1, section: section ?? null })
+        if (tour && steps.length)
+          setRun({ ...tour, steps, index: 0, dir: 1, section: section ?? null })
       })
     },
     [loadTour],
@@ -247,7 +269,10 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
     let timer: number | undefined
     void loadTour().then((tour) => {
       if (cancelled || !tour?.steps.length) return
-      const resume = read<{ version: number; index: number; section?: string | null }>(session, SESSION_KEY)
+      const resume = read<{ version: number; index: number; section?: string | null }>(
+        session,
+        SESSION_KEY,
+      )
       const seen = (user as { tutorialSeen?: number | null } | null)?.tutorialSeen ?? 0
       const dismissed = read<number>(session, DISMISSED_KEY) ?? 0
       const same = resume?.version === tour.version
@@ -274,7 +299,12 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
   }, [userId, pickToken, loadTour])
 
   useEffect(() => {
-    if (run) write(session, SESSION_KEY, { version: run.version, index: run.index, section: run.section ?? null })
+    if (run)
+      write(session, SESSION_KEY, {
+        version: run.version,
+        index: run.index,
+        section: run.section ?? null,
+      })
   }, [run])
 
   const finish = useCallback(() => {
@@ -310,7 +340,9 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
         />
       ) : null}
       {pickToken ? <PickMode token={pickToken} adminRoute={adminRoute} /> : null}
-      {run && !pickToken ? <Tour run={run} setRun={setRun} finish={finish} adminRoute={adminRoute} api={api} /> : null}
+      {run && !pickToken ? (
+        <Tour run={run} setRun={setRun} finish={finish} adminRoute={adminRoute} api={api} />
+      ) : null}
     </TutorialContext.Provider>
   )
 }
@@ -351,7 +383,9 @@ async function resolveRoute(api: string, route: string): Promise<string | null> 
   const version = path.match(/^\/collections\/([\w-]+)\/([\w-]+)\/versions\/\{version\}/)
   if (version) {
     const docs = (
-      await get(`${api}/${version[1]}/versions?where[parent][equals]=${version[2]}&sort=-updatedAt&limit=2&depth=0`)
+      await get(
+        `${api}/${version[1]}/versions?where[parent][equals]=${version[2]}&sort=-updatedAt&limit=2&depth=0`,
+      )
     )?.docs
     // The one before the latest, so the compare view has changes to show.
     const id = (docs?.[1] ?? docs?.[0])?.id
@@ -381,7 +415,8 @@ function measureInEditor(selector: string, click: string | undefined, scroll: bo
       resolve(value)
     }
     const onMessage = (event: MessageEvent) => {
-      if (event.origin !== origin || event.data?.type !== TUTORIAL_MEASURED || event.data.id !== id) return
+      if (event.origin !== origin || event.data?.type !== TUTORIAL_MEASURED || event.data.id !== id)
+        return
       const r = event.data.rect as Rect | null
       if (!r) return done({ rect: null, clicked: Boolean(event.data.clicked) })
       // Into the admin's viewport, cut to the editor's frame.
@@ -397,7 +432,10 @@ function measureInEditor(selector: string, click: string | undefined, scroll: bo
     }
     const timer = window.setTimeout(() => done(null), 800)
     window.addEventListener('message', onMessage)
-    frame.contentWindow!.postMessage({ type: TUTORIAL_MEASURE, id, selector, click, scroll }, origin)
+    frame.contentWindow!.postMessage(
+      { type: TUTORIAL_MEASURE, id, selector, click, scroll },
+      origin,
+    )
   })
 }
 
@@ -480,14 +518,17 @@ function Tour({
   )
 
   // Skipped quietly when its element isn't found, in the direction of travel.
-  const skip = useCallback((quiet?: boolean) => {
-    // Not "missing" when the page itself has nothing to show (see below).
-    if (!quiet) noteMissing(step.id, true)
-    const index = run.index + run.dir
-    if (index < 0) setRun({ ...run, index: 0, dir: 1 })
-    else if (index >= total) finish()
-    else setRun({ ...run, index })
-  }, [finish, run, setRun, step.id, total])
+  const skip = useCallback(
+    (quiet?: boolean) => {
+      // Not "missing" when the page itself has nothing to show (see below).
+      if (!quiet) noteMissing(step.id, true)
+      const index = run.index + run.dir
+      if (index < 0) setRun({ ...run, index: 0, dir: 1 })
+      else if (index >= total) finish()
+      else setRun({ ...run, index })
+    },
+    [finish, run, setRun, step.id, total],
+  )
 
   // 1. Be on the step's page.
   const onPage = Boolean(targetPath) && pathname === targetPath
@@ -552,7 +593,12 @@ function Tour({
       }
       // Statistics that couldn't be loaded (Clarity's daily limit, no data yet)
       // show a message instead of the cards: don't wait for cards that won't come.
-      if (!found && !query(target).length && query('.hris-stats__message').length && /hris-stat/.test(target)) {
+      if (
+        !found &&
+        !query(target).length &&
+        query('.hris-stats__message').length &&
+        /hris-stat/.test(target)
+      ) {
         skipNow = true
         return null
       }
@@ -586,7 +632,9 @@ function Tour({
           return
         }
         setShown((prev) =>
-          prev?.index === run.index && sameRect(prev.rect, rect) ? prev : { index: run.index, rect },
+          prev?.index === run.index && sameRect(prev.rect, rect)
+            ? prev
+            : { index: run.index, rect },
         )
       } else if (!found && Date.now() > deadline) {
         skip()
@@ -633,7 +681,14 @@ function Tour({
   useEffect(() => {
     const target = followStep?.target?.trim()
     // Not over another page, nor over the centred card of a step without an element.
-    if (!onPage || centered || followIndex === undefined || !target || followStep?.frame === 'editor') return
+    if (
+      !onPage ||
+      centered ||
+      followIndex === undefined ||
+      !target ||
+      followStep?.frame === 'editor'
+    )
+      return
     let frame = 0
     let idle: number | undefined
     const root = rootRef.current
@@ -644,7 +699,12 @@ function Tour({
       const cardEl = cardRef.current
       if (!els.length || !spotEl || !cardEl) return
       const r = union(els.map((el) => el.getBoundingClientRect()))
-      const box = { x: r.x - pad, y: r.y - pad, width: r.width + pad * 2, height: r.height + pad * 2 }
+      const box = {
+        x: r.x - pad,
+        y: r.y - pad,
+        width: r.width + pad * 2,
+        height: r.height + pad * 2,
+      }
       spotEl.style.top = `${box.y}px`
       spotEl.style.left = `${box.x}px`
       spotEl.style.width = `${box.width}px`
@@ -664,7 +724,8 @@ function Tour({
         const r = place()
         following.current = false
         root?.removeAttribute('data-following')
-        if (r) setShown((prev) => (prev?.index === followIndex ? { index: followIndex, rect: r } : prev))
+        if (r)
+          setShown((prev) => (prev?.index === followIndex ? { index: followIndex, rect: r } : prev))
       }, 160)
     }
     window.addEventListener('scroll', onMove, { capture: true, passive: true })
@@ -678,7 +739,6 @@ function Tour({
       root?.removeAttribute('data-following')
     }
   }, [centered, followIndex, followStep, onPage])
-
 
   // The card's size, for placing it.
   useLayoutEffect(() => {
@@ -714,18 +774,42 @@ function Tour({
   }, [])
 
   const spot = rect
-    ? { top: rect.y - pad, left: rect.x - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }
+    ? {
+        top: rect.y - pad,
+        left: rect.x - pad,
+        width: rect.width + pad * 2,
+        height: rect.height + pad * 2,
+      }
     : // Not 0×0: browsers don't paint the shadow (the dimming) of an empty box.
       { top: window.innerHeight / 2 - 1, left: window.innerWidth / 2 - 1, width: 2, height: 2 }
-  const position = placeCard(rect ? { x: spot.left, y: spot.top, width: spot.width, height: spot.height } : null, card.w, card.h)
+  const position = placeCard(
+    rect ? { x: spot.left, y: spot.top, width: spot.width, height: spot.height } : null,
+    card.w,
+    card.h,
+  )
   const title = (lang === 'id' ? step.titleId || step.titleEn : step.titleEn || step.titleId) ?? ''
   const body = (lang === 'id' ? step.bodyId || step.bodyEn : step.bodyEn || step.bodyId) ?? ''
   const last = run.index === total - 1
 
   return createPortal(
-    <div ref={rootRef} className={`hris-tour${gliding ? ' is-gliding' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titleId}>
-      <div ref={spotRef} className={`hris-tour__spot${rect ? '' : ' is-centered'}`} style={spot} aria-hidden />
-      <div ref={cardRef} className={`hris-tour__card${ready ? '' : ' is-loading'}`} style={position}>
+    <div
+      ref={rootRef}
+      className={`hris-tour${gliding ? ' is-gliding' : ''}`}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+    >
+      <div
+        ref={spotRef}
+        className={`hris-tour__spot${rect ? '' : ' is-centered'}`}
+        style={spot}
+        aria-hidden
+      />
+      <div
+        ref={cardRef}
+        className={`hris-tour__card${ready ? '' : ' is-loading'}`}
+        style={position}
+      >
         <div className="hris-tour__meta">
           <span className="hris-tour__badge">{t.tour}</span>
           <span className="hris-tour__count">{t.of(run.index + 1, total)}</span>
@@ -883,7 +967,12 @@ function PickMode({ token, adminRoute }: { token: string; adminRoute: string }) 
       {hover && !paused ? (
         <div
           className="hris-tour-pick__hover"
-          style={{ top: hover.y - 4, left: hover.x - 4, width: hover.width + 8, height: hover.height + 8 }}
+          style={{
+            top: hover.y - 4,
+            left: hover.x - 4,
+            width: hover.width + 8,
+            height: hover.height + 8,
+          }}
           aria-hidden
         />
       ) : null}

@@ -19,7 +19,10 @@ export const TextSectionsBlock: Block = {
           type: 'textarea',
           required: true,
           maxLength: 4000,
-          admin: { rows: 6, description: 'Baris kosong = paragraf baru. Baris berawalan "- " = daftar.' },
+          admin: {
+            rows: 6,
+            description: 'Baris kosong = paragraf baru. Baris berawalan "- " = daftar.',
+          },
         },
       ],
     },

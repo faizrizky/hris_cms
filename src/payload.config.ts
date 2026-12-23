@@ -35,12 +35,7 @@ import { withGlobalProgressHooks, withProgressHooks } from './lib/saveProgress'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 /** Collections whose copy is translatable (users, logs, inbox and brand names are not). */
-const LOCALIZED_COLLECTIONS = new Set([
-  'pages',
-  'media',
-  'features',
-  'solutions',
-])
+const LOCALIZED_COLLECTIONS = new Set(['pages', 'media', 'features', 'solutions'])
 
 const withLocalizedText = <
   T extends { slug: string; fields: Parameters<typeof localizeTextFields>[0] },
@@ -93,6 +88,7 @@ export default buildConfig({
     components: {
       // The admin home is the website statistics (Microsoft Clarity).
       views: { dashboard: { Component: '/components/admin/StatsDashboard#StatsDashboard' } },
+      beforeLogin: ['/components/admin/LoginLandmarks#LoginLandmarks'],
       graphics: {
         Logo: '/components/admin/Logo#Logo',
         Icon: '/components/admin/Icon#Icon',
@@ -153,16 +149,7 @@ export default buildConfig({
   // Caps how deep relationships can be expanded per request (DoS guard).
   maxDepth: 4,
 
-  collections: [
-    Pages,
-    Media,
-    Partners,
-    Solutions,
-    Features,
-    ContactSubmissions,
-    Users,
-    AuditLogs,
-  ]
+  collections: [Pages, Media, Partners, Solutions, Features, ContactSubmissions, Users, AuditLogs]
     .map((c) => (LOCALIZED_COLLECTIONS.has(c.slug) ? withLocalizedText(c) : c))
     .map((c) => (c.slug === AuditLogs.slug ? c : withListEnhancements(c)))
     // Labels & descriptions follow the admin language (EN / ID).

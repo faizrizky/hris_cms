@@ -34,7 +34,9 @@ export const PromoBentoBlock: Block = {
       name: 'highlight',
       type: 'text',
       maxLength: 60,
-      admin: { description: 'Kata di awal judul yang diberi warna aksen. Mis. "Book Demo Gratis".' },
+      admin: {
+        description: 'Kata di awal judul yang diberi warna aksen. Mis. "Book Demo Gratis".',
+      },
     },
     sectionHeaderField({ eyebrow: false }),
     tintField('white'),
@@ -50,8 +52,20 @@ export const PromoBentoBlock: Block = {
         {
           type: 'row',
           fields: [
-            { name: 'icon', type: 'select', defaultValue: 'sparkles', options: PROMO_ICON_OPTIONS, admin: { width: '34%' } },
-            { name: 'tone', type: 'select', defaultValue: 'lavender', options: PROMO_CARD_TONE_OPTIONS, admin: { width: '33%' } },
+            {
+              name: 'icon',
+              type: 'select',
+              defaultValue: 'sparkles',
+              options: PROMO_ICON_OPTIONS,
+              admin: { width: '34%' },
+            },
+            {
+              name: 'tone',
+              type: 'select',
+              defaultValue: 'lavender',
+              options: PROMO_CARD_TONE_OPTIONS,
+              admin: { width: '33%' },
+            },
             {
               name: 'size',
               type: 'select',

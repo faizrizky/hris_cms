@@ -6,7 +6,6 @@ function cleanBase(original: string): string {
   const withoutExt = base.replace(/\.[^.]+$/, '')
   return (
     withoutExt
-      // eslint-disable-next-line no-control-regex
       .replace(/[\u0000-\u001f<>:"|?*]/g, '')
       .replace(/\s+/g, ' ')
       .trim()
@@ -45,7 +44,9 @@ export async function uniqueDisplayName(
 }
 
 const extensionOf = (filename: unknown) =>
-  typeof filename === 'string' && filename.includes('.') ? (filename.split('.').pop() as string) : ''
+  typeof filename === 'string' && filename.includes('.')
+    ? (filename.split('.').pop() as string)
+    : ''
 
 /**
  * Names a new upload after the file the editor picked (the stored file keeps
@@ -74,7 +75,8 @@ export const setMediaDisplayName: CollectionBeforeChangeHook = async ({
     }
   }
 
-  const wanted = typeof data.displayName === 'string' && data.displayName.trim() ? data.displayName : original
+  const wanted =
+    typeof data.displayName === 'string' && data.displayName.trim() ? data.displayName : original
   const base = cleanBase(wanted)
   return {
     ...data,

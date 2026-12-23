@@ -1,10 +1,10 @@
 variables:
-  REPOSITORY: "registry.falahtech.com/2026/company-profile"
-  TAG_COMMIT: "$REPOSITORY/cms:$CI_COMMIT_SHORT_SHA"
-  TAG_LATEST: "$REPOSITORY/cms:latest"
-  TAG_CACHE: "$REPOSITORY/cms:buildcache"
-  BRANCH: "$CI_COMMIT_REF_NAME"
-  BUILDKIT_NO_CLIENT_TOKEN: "1"
+  REPOSITORY: 'registry.falahtech.com/2026/company-profile'
+  TAG_COMMIT: '$REPOSITORY/cms:$CI_COMMIT_SHORT_SHA'
+  TAG_LATEST: '$REPOSITORY/cms:latest'
+  TAG_CACHE: '$REPOSITORY/cms:buildcache'
+  BRANCH: '$CI_COMMIT_REF_NAME'
+  BUILDKIT_NO_CLIENT_TOKEN: '1'
 
 stages:
   - build
@@ -75,7 +75,7 @@ build:
   stage: build
   image:
     name: moby/buildkit:latest
-    entrypoint: [""]
+    entrypoint: ['']
   before_script:
     - apk add --no-cache curl jq git coreutils
     - !reference [.notify_functions, script]
@@ -144,7 +144,7 @@ notify_build_success:
       artifacts: true
   when: on_success
   variables:
-    INCLUDE_BUILD_DURATION: "true"
+    INCLUDE_BUILD_DURATION: 'true'
     NOTIFY_MESSAGE: |-
       📦 *BUILD & PUSH SUCCESS* 📦
 
@@ -160,7 +160,7 @@ notify_build_failure:
       artifacts: true
   when: on_failure
   variables:
-    INCLUDE_BUILD_DURATION: "true"
+    INCLUDE_BUILD_DURATION: 'true'
     NOTIFY_MESSAGE: |-
       ❌ *BUILD & PUSH FAILED* ❌
 
@@ -176,13 +176,13 @@ notify_build_failure:
 migrate:
   stage: migrate
   tags:
-    - "45"
+    - '45'
   image: node:24-alpine
   needs:
     - job: build
   variables:
-    NODE_ENV: "production"
-    NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+    NODE_ENV: 'production'
+    NPM_CONFIG_CACHE: '$CI_PROJECT_DIR/.npm'
   cache:
     key:
       files:
@@ -253,7 +253,7 @@ notify_staging_deploy_success:
     - job: deploy
   when: on_success
   variables:
-    INCLUDE_PIPELINE_DURATION: "true"
+    INCLUDE_PIPELINE_DURATION: 'true'
     NOTIFY_MESSAGE: |-
       ✅ *DEPLOYMENT SUCCESS* ✅
 
@@ -272,7 +272,7 @@ notify_staging_deploy_failure:
     - job: deploy
   when: on_failure
   variables:
-    INCLUDE_PIPELINE_DURATION: "true"
+    INCLUDE_PIPELINE_DURATION: 'true'
     NOTIFY_MESSAGE: |-
       ❌ *DEPLOYMENT FAILED* ❌
 

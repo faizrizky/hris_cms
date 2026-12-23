@@ -38,8 +38,14 @@ export const homeLayout = (): Layout => [
       phoneChips: texts('Lokasi valid', 'Jam terverifikasi'),
     },
     trustPoints: [
-      { title: 'Absen wajah dan lokasi', description: 'Verifikasi wajah, area kerja, dan jam yang tepercaya.' },
-      { title: 'Tetap jalan tanpa sinyal', description: 'Absen tersimpan di HP dan terkirim saat tersambung.' },
+      {
+        title: 'Absen wajah dan lokasi',
+        description: 'Verifikasi wajah, area kerja, dan jam yang tepercaya.',
+      },
+      {
+        title: 'Tetap jalan tanpa sinyal',
+        description: 'Absen tersimpan di HP dan terkirim saat tersambung.',
+      },
       { title: 'Data satu sumber', description: 'Karyawan, cuti, dan payroll terkelola terpusat.' },
       { title: 'Approval berjenjang', description: 'Atasan dan HR menyetujui langsung dari HP.' },
     ],
@@ -164,7 +170,10 @@ export const homeLayout = (): Layout => [
 function ctaBlock(): Record<string, unknown> {
   return {
     blockType: 'cta',
-    header: { title: 'Siap lihat langsung cara kerjanya?', description: 'Jadwalkan demo 30 menit bersama tim kami.' },
+    header: {
+      title: 'Siap lihat langsung cara kerjanya?',
+      description: 'Jadwalkan demo 30 menit bersama tim kami.',
+    },
     buttons: buttons(['Minta demo', DEMO_LINK]),
     guarantees: texts(
       'Demo 30 menit bersama tim kami',
@@ -178,7 +187,12 @@ function ctaBlock(): Record<string, unknown> {
 // Tabel perbandingan fitur: urutan sel mengikuti paket (Basic, Essential, Suite).
 type MatrixMode = 'included' | 'excluded' | 'addon'
 const cell = (mode: MatrixMode, label?: string) => ({ mode, label })
-const matrixGroup = (title: string, points: string[], cells: ReturnType<typeof cell>[], isSoon = false) => ({
+const matrixGroup = (
+  title: string,
+  points: string[],
+  cells: ReturnType<typeof cell>[],
+  isSoon = false,
+) => ({
   title,
   isSoon,
   points: points.map((text) => ({ text })),
@@ -192,37 +206,77 @@ const PRICING_MATRIX = [
   {
     title: 'Kehadiran',
     groups: [
-      matrixGroup('Absensi online', ['Wajah dan lokasi', 'Mode offline saat sinyal buruk', 'Anti titip absen'], ALL_PLANS),
-      matrixGroup('Koreksi absensi', ['Pengajuan dari aplikasi', 'Jejak persetujuan yang jelas'], ALL_PLANS),
+      matrixGroup(
+        'Absensi online',
+        ['Wajah dan lokasi', 'Mode offline saat sinyal buruk', 'Anti titip absen'],
+        ALL_PLANS,
+      ),
+      matrixGroup(
+        'Koreksi absensi',
+        ['Pengajuan dari aplikasi', 'Jejak persetujuan yang jelas'],
+        ALL_PLANS,
+      ),
     ],
   },
   {
     title: 'Pengajuan & persetujuan',
     groups: [
-      matrixGroup('Cuti online', ['Sisa kuota selalu jelas', 'Persetujuan dari aplikasi'], ALL_PLANS),
-      matrixGroup('Lembur online', ['Pengajuan dan persetujuan', 'Siap dipakai untuk payroll'], FROM_ESSENTIAL),
-      matrixGroup('Dinas luar & WFH', ['Pengajuan dengan jejak yang jelas', 'Cocok untuk tim lapangan'], FROM_ESSENTIAL),
-      matrixGroup('Approval berjenjang', ['Satu antrean untuk semua pengajuan', 'Atasan bertingkat'], FROM_ESSENTIAL),
+      matrixGroup(
+        'Cuti online',
+        ['Sisa kuota selalu jelas', 'Persetujuan dari aplikasi'],
+        ALL_PLANS,
+      ),
+      matrixGroup(
+        'Lembur online',
+        ['Pengajuan dan persetujuan', 'Siap dipakai untuk payroll'],
+        FROM_ESSENTIAL,
+      ),
+      matrixGroup(
+        'Dinas luar & WFH',
+        ['Pengajuan dengan jejak yang jelas', 'Cocok untuk tim lapangan'],
+        FROM_ESSENTIAL,
+      ),
+      matrixGroup(
+        'Approval berjenjang',
+        ['Satu antrean untuk semua pengajuan', 'Atasan bertingkat'],
+        FROM_ESSENTIAL,
+      ),
     ],
   },
   {
     title: 'Gaji & pajak',
     groups: [
       matrixGroup('Slip gaji online', ['Rincian lengkap', 'Tersedia kapan saja'], ALL_PLANS),
-      matrixGroup('Ringkasan pajak & BPJS', ['Potongan transparan', 'Berdampingan dengan slip gaji'], FROM_ESSENTIAL),
+      matrixGroup(
+        'Ringkasan pajak & BPJS',
+        ['Potongan transparan', 'Berdampingan dengan slip gaji'],
+        FROM_ESSENTIAL,
+      ),
     ],
   },
   {
     title: 'Dokumen & komunikasi',
     groups: [
-      matrixGroup('Dokumen digital', ['Unggah oleh karyawan', 'Verifikasi oleh HR'], FROM_ESSENTIAL),
-      matrixGroup('Pengumuman perusahaan', ['Satu saluran resmi', 'Langsung di aplikasi kerja'], FROM_ESSENTIAL),
+      matrixGroup(
+        'Dokumen digital',
+        ['Unggah oleh karyawan', 'Verifikasi oleh HR'],
+        FROM_ESSENTIAL,
+      ),
+      matrixGroup(
+        'Pengumuman perusahaan',
+        ['Satu saluran resmi', 'Langsung di aplikasi kerja'],
+        FROM_ESSENTIAL,
+      ),
     ],
   },
   {
     title: 'Keamanan & kinerja',
     groups: [
-      matrixGroup('Keamanan akun', ['Kunci biometrik', 'Kendali atas perangkat', 'Akses sesuai peran'], ALL_PLANS),
+      matrixGroup(
+        'Keamanan akun',
+        ['Kunci biometrik', 'Kendali atas perangkat', 'Akses sesuai peran'],
+        ALL_PLANS,
+      ),
       matrixGroup('Penilaian kinerja', ['Tersedia sebagian, ditambah bertahap'], FROM_SUITE),
     ],
   },
@@ -293,19 +347,28 @@ function pricingBlock(variant: 'full' | 'compact'): Record<string, unknown> {
         priceUnit: '/bulan/karyawan',
         description: 'Seluruh fitur yang tersedia, termasuk penilaian kinerja.',
         inheritsFrom: 'Semua fitur paket Essential',
-        features: [
-          { text: 'Penilaian kinerja (sebagian)', isSoon: false },
-        ],
+        features: [{ text: 'Penilaian kinerja (sebagian)', isSoon: false }],
         actionLabel: 'Hubungi sales',
         actionHref: DEMO_LINK,
       },
     ],
     showEstimator: variant === 'full',
     estimatorTitle: variant === 'full' ? 'Pilih paket yang tepat' : undefined,
-    estimatorDescription: variant === 'full' ? 'Isi jumlah karyawan untuk melihat perkiraan biaya per bulan. Harga final dikonfirmasi tim kami.' : undefined,
+    estimatorDescription:
+      variant === 'full'
+        ? 'Isi jumlah karyawan untuk melihat perkiraan biaya per bulan. Harga final dikonfirmasi tim kami.'
+        : undefined,
     matrix: variant === 'full' ? PRICING_MATRIX : undefined,
-    addonNote: variant === 'full' ? 'Tambah fitur baru mulai dari Rp2.000/bulan/karyawan.' : undefined,
-    points: variant === 'compact' ? texts('Demo gratis 30 menit', 'Penawaran sesuai jumlah karyawan', 'Modul bisa ditambah bertahap') : undefined,
+    addonNote:
+      variant === 'full' ? 'Tambah fitur baru mulai dari Rp2.000/bulan/karyawan.' : undefined,
+    points:
+      variant === 'compact'
+        ? texts(
+            'Demo gratis 30 menit',
+            'Penawaran sesuai jumlah karyawan',
+            'Modul bisa ditambah bertahap',
+          )
+        : undefined,
     buttons: variant === 'compact' ? buttons(['Lihat semua paket', '/harga']) : undefined,
   }
 }
@@ -316,16 +379,56 @@ const promoBentoBlock = (): Record<string, unknown> => ({
   highlight: 'Demo gratis',
   header: {
     title: 'untuk temukan paket yang paling sesuai',
-    description: 'Ikut sesi demo 30 menit bersama tim kami. Kami bantu dari memilih paket sampai tim Anda mulai memakainya.',
+    description:
+      'Ikut sesi demo 30 menit bersama tim kami. Kami bantu dari memilih paket sampai tim Anda mulai memakainya.',
   },
   tint: 'white',
   cards: [
-    { title: 'Konsultasi paket gratis', description: 'Tim kami bantu merekomendasikan paket sesuai kebutuhan dan jumlah karyawan Anda.', icon: 'message', tone: 'lavender', size: 'tall' },
-    { title: 'Setup kebijakan dibantu', description: 'Aturan seperti jam kerja dan cuti dibantu disesuaikan dengan cara kerja perusahaan.', icon: 'settings', tone: 'yellow', size: 'normal' },
-    { title: 'Pendampingan awal', description: 'Tim kami menemani saat karyawan mulai memakai aplikasi.', icon: 'users', tone: 'cyan', size: 'normal' },
-    { title: 'Dukungan setelah mulai', description: 'Penyesuaian lanjutan tetap dibantu setelah sistem berjalan.', icon: 'headset', tone: 'yellow', size: 'normal' },
-    { title: 'Bantuan pindah data', description: 'Data karyawan dari sistem sebelumnya dibantu dipindahkan agar tidak mulai dari nol.', icon: 'cloudDownload', tone: 'lavender', size: 'wide' },
-    { title: 'Go-live terarah', description: 'Langkah penerapan yang jelas supaya sistem siap dipakai lebih cepat.', icon: 'rocket', tone: 'sky', size: 'normal' },
+    {
+      title: 'Konsultasi paket gratis',
+      description:
+        'Tim kami bantu merekomendasikan paket sesuai kebutuhan dan jumlah karyawan Anda.',
+      icon: 'message',
+      tone: 'lavender',
+      size: 'tall',
+    },
+    {
+      title: 'Setup kebijakan dibantu',
+      description:
+        'Aturan seperti jam kerja dan cuti dibantu disesuaikan dengan cara kerja perusahaan.',
+      icon: 'settings',
+      tone: 'yellow',
+      size: 'normal',
+    },
+    {
+      title: 'Pendampingan awal',
+      description: 'Tim kami menemani saat karyawan mulai memakai aplikasi.',
+      icon: 'users',
+      tone: 'cyan',
+      size: 'normal',
+    },
+    {
+      title: 'Dukungan setelah mulai',
+      description: 'Penyesuaian lanjutan tetap dibantu setelah sistem berjalan.',
+      icon: 'headset',
+      tone: 'yellow',
+      size: 'normal',
+    },
+    {
+      title: 'Bantuan pindah data',
+      description:
+        'Data karyawan dari sistem sebelumnya dibantu dipindahkan agar tidak mulai dari nol.',
+      icon: 'cloudDownload',
+      tone: 'lavender',
+      size: 'wide',
+    },
+    {
+      title: 'Go-live terarah',
+      description: 'Langkah penerapan yang jelas supaya sistem siap dipakai lebih cepat.',
+      icon: 'rocket',
+      tone: 'sky',
+      size: 'normal',
+    },
   ],
 })
 
@@ -343,7 +446,11 @@ export const hargaLayout = (): Layout => [
       accessory: 'wallet',
       title: 'Paket yang pas untuk timmu',
       rowsSource: 'manual',
-      rows: [{ title: 'Ceritakan kebutuhanmu' }, { title: 'Lihat demo 30 menit' }, { title: 'Terima penawaran' }],
+      rows: [
+        { title: 'Ceritakan kebutuhanmu' },
+        { title: 'Lihat demo 30 menit' },
+        { title: 'Terima penawaran' },
+      ],
     },
   },
   pricingBlock('full'),
@@ -359,13 +466,28 @@ export const hargaLayout = (): Layout => [
       tone: 'sky',
       accessory: 'calendar',
       rowsSource: 'manual',
-      rows: [{ title: 'Ceritakan kebutuhanmu' }, { title: 'Lihat demo 30 menit' }, { title: 'Terima penawaran' }],
+      rows: [
+        { title: 'Ceritakan kebutuhanmu' },
+        { title: 'Lihat demo 30 menit' },
+        { title: 'Terima penawaran' },
+      ],
     },
     columns: '3',
     items: [
-      { title: '1. Ceritakan kebutuhanmu', description: 'Jumlah karyawan, jenis usaha, dan proses HR yang paling menyita waktu.' },
-      { title: '2. Lihat demo 30 menit', description: 'Kami tunjukkan alur absen, pengajuan, approval, dan slip gaji langsung di aplikasi.' },
-      { title: '3. Terima penawaran', description: 'Penawaran tertulis sesuai modul yang kamu pilih. Modul lain bisa ditambah bertahap.' },
+      {
+        title: '1. Ceritakan kebutuhanmu',
+        description: 'Jumlah karyawan, jenis usaha, dan proses HR yang paling menyita waktu.',
+      },
+      {
+        title: '2. Lihat demo 30 menit',
+        description:
+          'Kami tunjukkan alur absen, pengajuan, approval, dan slip gaji langsung di aplikasi.',
+      },
+      {
+        title: '3. Terima penawaran',
+        description:
+          'Penawaran tertulis sesuai modul yang kamu pilih. Modul lain bisa ditambah bertahap.',
+      },
     ],
   },
   {
@@ -378,7 +500,11 @@ export const hargaLayout = (): Layout => [
       accessory: 'chart',
       title: 'Yang termasuk',
       rowsSource: 'manual',
-      rows: [{ title: 'Pendampingan saat mulai dipakai' }, { title: 'Bantuan memindahkan data karyawan' }, { title: 'Modul ditambah sesuai kebutuhan' }],
+      rows: [
+        { title: 'Pendampingan saat mulai dipakai' },
+        { title: 'Bantuan memindahkan data karyawan' },
+        { title: 'Modul ditambah sesuai kebutuhan' },
+      ],
     },
     columns: '3',
     items: [
@@ -392,9 +518,19 @@ export const hargaLayout = (): Layout => [
     tag: 'FAQ',
     header: { title: 'Pertanyaan umum' },
     items: [
-      { question: 'Apakah harga di halaman ini sudah final?', answer: 'Harga di halaman ini masih contoh. Tim kami mengonfirmasi harga final dan diskon sesuai jumlah karyawan saat demo.' },
-      { question: 'Apakah ada minimum jumlah karyawan?', answer: 'Hubungi kami untuk membahas kebutuhan tim kecil maupun besar.' },
-      { question: 'Bisakah mulai dari satu modul?', answer: 'Bisa. Banyak tim mulai dari absensi, lalu menambah pengajuan dan slip gaji.' },
+      {
+        question: 'Apakah harga di halaman ini sudah final?',
+        answer:
+          'Harga di halaman ini masih contoh. Tim kami mengonfirmasi harga final dan diskon sesuai jumlah karyawan saat demo.',
+      },
+      {
+        question: 'Apakah ada minimum jumlah karyawan?',
+        answer: 'Hubungi kami untuk membahas kebutuhan tim kecil maupun besar.',
+      },
+      {
+        question: 'Bisakah mulai dari satu modul?',
+        answer: 'Bisa. Banyak tim mulai dari absensi, lalu menambah pengajuan dan slip gaji.',
+      },
     ],
   },
 ]
@@ -432,7 +568,8 @@ export const toolsLayout = (): Layout => [
     variant: 'page',
     tag: 'FITUR',
     title: 'Kalkulator HR gratis',
-    description: 'Hitungan cepat untuk urusan yang sering ditanyakan, lengkap dengan dasar aturannya.',
+    description:
+      'Hitungan cepat untuk urusan yang sering ditanyakan, lengkap dengan dasar aturannya.',
     buttons: buttons(['Minta demo', DEMO_LINK]),
     visual: { kind: 'board', tone: 'sky', accessory: 'calculator', rowsSource: 'calculators' },
   },
@@ -445,7 +582,8 @@ export const demoLayout = (): Layout => [
     variant: 'page',
     tag: 'ABSENSI',
     title: 'Minta demo',
-    description: 'Demo 30 menit gratis. Kami tunjukkan absen, pengajuan, approval, dan slip gaji langsung di aplikasi.',
+    description:
+      'Demo 30 menit gratis. Kami tunjukkan absen, pengajuan, approval, dan slip gaji langsung di aplikasi.',
     visual: {
       kind: 'phone',
       accessory: 'chat',
@@ -460,19 +598,36 @@ export const demoLayout = (): Layout => [
   },
   {
     blockType: 'contactForm',
-    header: { title: 'Isi formulir, kami hubungi', description: 'Tim kami menjadwalkan demo lewat WhatsApp atau email.' },
+    header: {
+      title: 'Isi formulir, kami hubungi',
+      description: 'Tim kami menjadwalkan demo lewat WhatsApp atau email.',
+    },
     visual: {
       kind: 'panel',
       tone: 'peach',
       accessory: 'chat',
       rowsSource: 'manual',
-      rows: [{ title: 'Absen wajah dan lokasi' }, { title: 'Pengajuan dan approval' }, { title: 'Slip gaji' }],
+      rows: [
+        { title: 'Absen wajah dan lokasi' },
+        { title: 'Pengajuan dan approval' },
+        { title: 'Slip gaji' },
+      ],
     },
     submitLabel: 'Kirim pengajuan',
     successTitle: 'Terima kasih. Kami hubungi segera.',
-    successMessage: 'Tim kami akan menghubungi lewat WhatsApp atau email untuk menjadwalkan demo 30 menit.',
+    successMessage:
+      'Tim kami akan menghubungi lewat WhatsApp atau email untuk menjadwalkan demo 30 menit.',
     employeeCountOptions: ['1-25', '26-100', '101-500', '500+'],
-    industryOptions: ['Logistik', 'Konstruksi', 'Healthcare', 'Retail', 'Manufaktur', 'F&B', 'Startup', 'Lainnya'],
+    industryOptions: [
+      'Logistik',
+      'Konstruksi',
+      'Healthcare',
+      'Retail',
+      'Manufaktur',
+      'F&B',
+      'Startup',
+      'Lainnya',
+    ],
   },
 ]
 
@@ -481,15 +636,25 @@ export const tentangLayout = (): Layout => [
     blockType: 'hero',
     variant: 'page',
     title: 'Tentang Sigi.',
-    description: 'Sigi dibuat supaya absen, cuti, lembur, dan slip gaji tidak lagi menyita waktu HR.',
+    description:
+      'Sigi dibuat supaya absen, cuti, lembur, dan slip gaji tidak lagi menyita waktu HR.',
     buttons: buttons(['Minta demo', DEMO_LINK]),
     visual: {
       kind: 'tilted',
       rowsSource: 'manual',
       rows: [
-        { title: 'Jujur soal fitur', detail: 'Yang sudah ada ditandai tersedia, yang belum lengkap ditandai sebagian.' },
-        { title: 'Ringan dipakai', detail: 'Karyawan bisa langsung memakainya dari HP tanpa pelatihan panjang.' },
-        { title: 'Data dijaga', detail: 'Kunci biometrik, peran akses, dan pengelolaan sesi perangkat.' },
+        {
+          title: 'Jujur soal fitur',
+          detail: 'Yang sudah ada ditandai tersedia, yang belum lengkap ditandai sebagian.',
+        },
+        {
+          title: 'Ringan dipakai',
+          detail: 'Karyawan bisa langsung memakainya dari HP tanpa pelatihan panjang.',
+        },
+        {
+          title: 'Data dijaga',
+          detail: 'Kunci biometrik, peran akses, dan pengelolaan sesi perangkat.',
+        },
       ],
     },
   },
@@ -514,7 +679,8 @@ export const tentangLayout = (): Layout => [
       {
         // KONFIRMASI: pernyataan tentang perusahaan pembuat.
         title: 'Siapa pembuatnya',
-        description: 'Sigi dikembangkan oleh Falah Inovasi Teknologi dan terus ditambah modulnya secara bertahap.',
+        description:
+          'Sigi dikembangkan oleh Falah Inovasi Teknologi dan terus ditambah modulnya secara bertahap.',
       },
     ],
   },
@@ -532,9 +698,18 @@ export const tentangLayout = (): Layout => [
     },
     columns: '3',
     items: [
-      { title: 'Jujur soal fitur', description: 'Yang sudah ada ditandai tersedia, yang belum lengkap ditandai sebagian.' },
-      { title: 'Ringan dipakai', description: 'Karyawan bisa langsung memakainya dari HP tanpa pelatihan panjang.' },
-      { title: 'Data dijaga', description: 'Kunci biometrik, peran akses, dan pengelolaan sesi perangkat.' },
+      {
+        title: 'Jujur soal fitur',
+        description: 'Yang sudah ada ditandai tersedia, yang belum lengkap ditandai sebagian.',
+      },
+      {
+        title: 'Ringan dipakai',
+        description: 'Karyawan bisa langsung memakainya dari HP tanpa pelatihan panjang.',
+      },
+      {
+        title: 'Data dijaga',
+        description: 'Kunci biometrik, peran akses, dan pengelolaan sesi perangkat.',
+      },
     ],
   },
 ]
@@ -556,10 +731,22 @@ export const legalPages = [
         heading: 'Cara kami menggunakan data',
         body: 'Data form demo dipakai untuk menghubungi kamu dan menyiapkan demo atau penawaran. Data aplikasi dipakai untuk menjalankan fitur sesuai perintah perusahaan pelanggan.',
       },
-      { heading: 'Data wajah', body: 'Data wajah hanya dipakai untuk memverifikasi bahwa absen dilakukan oleh karyawan yang bersangkutan.' },
-      { heading: 'Keamanan', body: 'Aplikasi dapat dikunci dengan biometrik dan sesi perangkat dapat dikelola. Kami membatasi akses data sesuai peran.' },
-      { heading: 'Hak kamu', body: 'Kamu dapat meminta akses, perbaikan, atau penghapusan data pribadi dengan menghubungi kami lewat kontak di situs ini.' },
-      { heading: 'Perubahan', body: 'Pemberitahuan ini dapat diperbarui. Versi terbaru selalu tersedia di halaman ini.' },
+      {
+        heading: 'Data wajah',
+        body: 'Data wajah hanya dipakai untuk memverifikasi bahwa absen dilakukan oleh karyawan yang bersangkutan.',
+      },
+      {
+        heading: 'Keamanan',
+        body: 'Aplikasi dapat dikunci dengan biometrik dan sesi perangkat dapat dikelola. Kami membatasi akses data sesuai peran.',
+      },
+      {
+        heading: 'Hak kamu',
+        body: 'Kamu dapat meminta akses, perbaikan, atau penghapusan data pribadi dengan menghubungi kami lewat kontak di situs ini.',
+      },
+      {
+        heading: 'Perubahan',
+        body: 'Pemberitahuan ini dapat diperbarui. Versi terbaru selalu tersedia di halaman ini.',
+      },
     ],
   },
   {
@@ -583,7 +770,10 @@ export const legalPages = [
         heading: 'Batasan tanggung jawab',
         body: 'Kalkulator di halaman Tools memberi perkiraan untuk membantu, bukan nasihat hukum atau pajak. Konsultasikan dengan ahli sebelum mengambil keputusan.',
       },
-      { heading: 'Perubahan', body: 'Ketentuan ini dapat diperbarui. Versi terbaru selalu tersedia di halaman ini.' },
+      {
+        heading: 'Perubahan',
+        body: 'Ketentuan ini dapat diperbarui. Versi terbaru selalu tersedia di halaman ini.',
+      },
     ],
   },
 ]
@@ -601,7 +791,8 @@ export const legalLayout = (page: (typeof legalPages)[number]): Layout => [
 // ── Pengaturan situs, navigasi, footer ───────────────────────────────────
 export const siteSettingsData = {
   siteName: 'Sigi',
-  siteDescription: 'Aplikasi HR untuk absensi wajah dan lokasi, cuti, lembur, dinas luar, approval atasan, dan slip gaji.',
+  siteDescription:
+    'Aplikasi HR untuk absensi wajah dan lokasi, cuti, lembur, dinas luar, approval atasan, dan slip gaji.',
   // KONFIRMASI: kontak berikut masih contoh dan wajib diganti di Settings → Site Settings.
   contact: {
     address: 'Alamat kantor (isi di Pengaturan Situs)',

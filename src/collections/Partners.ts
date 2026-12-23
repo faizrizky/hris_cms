@@ -9,7 +9,11 @@ import { imageField } from '@/fields/section'
 export const Partners: CollectionConfig = {
   slug: 'partners',
   orderable: true,
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'logo', '_status', 'updatedAt'], group: 'Content' },
+  admin: {
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'logo', '_status', 'updatedAt'],
+    group: 'Content',
+  },
   access: contentAccess(publishedOrAuthenticated),
   versions: {
     drafts: { autosave: { interval: 2000, showSaveDraftButton: true }, schedulePublish: true },

@@ -40,7 +40,8 @@ export function MediaNamesProvider({ children }: { children?: ReactNode }) {
         const { docs } = (await res.json()) as {
           docs: { filename?: string; displayName?: string }[]
         }
-        for (const d of docs) if (d.filename && d.displayName) names.current.set(d.filename, d.displayName)
+        for (const d of docs)
+          if (d.filename && d.displayName) names.current.set(d.filename, d.displayName)
       }
     } catch {
       // Offline or signed out: the stored names stay.
