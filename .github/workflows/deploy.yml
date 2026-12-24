@@ -1,16 +1,16 @@
 name: Deploy
 
-# Push ke main: bangun image -> tunggu persetujuan (Environment "production") -> deploy ke server prod.
-# Cek kualitas (lint, test, build) dijalankan oleh ci.yml. Push ke staging dibangun oleh Vercel.
-# Rollback: Run workflow dengan "tag" berisi SHA commit lama yang image-nya masih ada di GHCR.
+# Prod dirilis per versi (semantic versioning), hanya dipicu manual: Actions -> Deploy -> Run workflow -> isi versi.
+#   patch (1.2.0 -> 1.2.1) perbaikan, minor (-> 1.3.0) fitur baru, major (-> 2.0.0) perubahan yang memutus versi lama.
+# Alur: periksa versi -> bangun image -> tunggu persetujuan (Environment "production") -> deploy -> tag + GitHub Release.
+# Kembali ke versi lama: isi nomor versi yang sudah pernah dirilis (database tidak ikut mundur).
+# Push ke main hanya diperiksa oleh ci.yml. Push ke staging dibangun oleh Vercel.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
-      tag:
-        description: 'SHA commit (40 karakter) untuk rollback; kosong = build dari main saat ini'
-        required: false
+      versi:
+        description: 'Versi MAJOR.MINOR.PATCH, contoh 1.1.0'
+        required: true
 
 permissions:
   contents: read
@@ -24,19 +24,47 @@ env:
   IMAGE: ghcr.io/faizrizky/hris-cms
 
 jobs:
-  build:
+  versi:
     runs-on: ubuntu-latest
-    if: ${{ github.event.inputs.tag == '' }}
+    if: github.ref == 'refs/heads/main'
     outputs:
-      migrate: ${{ steps.mig.outputs.migrate }}
+      sha: ${{ steps.v.outputs.sha }}
+      baru: ${{ steps.v.outputs.baru }}
+      migrate: ${{ steps.v.outputs.migrate }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 2
-      - name: Apakah ada migrasi baru?
-        id: mig
+          fetch-depth: 0
+      - name: Periksa versi (semantic versioning)
+        id: v
+        env:
+          VERSI: ${{ inputs.versi }}
         run: |
-          if git diff --name-only HEAD~1 HEAD -- src/migrations | grep -q .; then echo "migrate=migrate" >> "$GITHUB_OUTPUT"; else echo "migrate=" >> "$GITHUB_OUTPUT"; fi
+          gagal() { echo "::error::$*"; exit 1; }
+          N='(0|[1-9][0-9]*)'
+          [[ "$VERSI" =~ ^$N\.$N\.$N$ ]] || gagal "Versi harus berbentuk MAJOR.MINOR.PATCH, contoh 1.2.0"
+          if sha="$(git rev-parse -q --verify "refs/tags/v$VERSI^{commit}")"; then
+            echo "sha=$sha" >> "$GITHUB_OUTPUT"
+            echo "v$VERSI sudah pernah dirilis: memasang ulang versi itu ($sha)"
+            exit 0
+          fi
+          akhir="$(git tag -l 'v*' | sed 's/^v//' | sort -V | tail -1)"; akhir="${akhir:-0.0.0}"
+          IFS=. read -r a b c <<<"$akhir"
+          case "$VERSI" in
+            "$a.$b.$((c + 1))" | "$a.$((b + 1)).0" | "$((a + 1)).0.0") ;;
+            *) gagal "Versi terakhir $akhir; berikutnya harus $a.$b.$((c + 1)) (patch), $a.$((b + 1)).0 (minor), atau $((a + 1)).0.0 (major)" ;;
+          esac
+          { echo "sha=$GITHUB_SHA"; echo "baru=1"; } >> "$GITHUB_OUTPUT"
+          # Dibandingkan dengan versi terakhir, bukan commit terakhir: satu versi bisa berisi banyak commit.
+          if ! git diff --quiet "v$akhir" "$GITHUB_SHA" -- src/migrations; then echo "migrate=migrate" >> "$GITHUB_OUTPUT"; fi
+
+  build:
+    needs: [versi]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.versi.outputs.sha }}
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
@@ -49,26 +77,27 @@ jobs:
           context: .
           push: true
           build-args: FRONTEND_URL=https://sigihr.tech
-          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          tags: ${{ env.IMAGE }}:${{ needs.versi.outputs.sha }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Build image migrasi (hanya bila ada migrasi baru)
-        if: ${{ steps.mig.outputs.migrate != '' }}
+        if: ${{ needs.versi.outputs.migrate != '' }}
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
           target: builder
           push: true
           build-args: FRONTEND_URL=https://sigihr.tech
-          tags: ${{ env.IMAGE }}-builder:${{ github.sha }}
+          tags: ${{ env.IMAGE }}-builder:${{ needs.versi.outputs.sha }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha
 
   deploy:
-    needs: [build]
-    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    needs: [versi, build]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     environment:
       name: production
       url: https://cms.sigihr.tech
@@ -84,8 +113,15 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
       - name: Deploy
         env:
-          TAG: ${{ github.event.inputs.tag || github.sha }}
+          TAG: ${{ needs.versi.outputs.sha }}
           HOST: ${{ vars.PROD_HOST }}
-          MIGRATE: ${{ needs.build.outputs.migrate }}
+          MIGRATE: ${{ needs.versi.outputs.migrate }}
         run: |
           ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes "root@$HOST" "cms $TAG $MIGRATE"
+      - name: Catat versi (tag + GitHub Release)
+        if: needs.versi.outputs.baru
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSI: ${{ inputs.versi }}
+          SHA: ${{ needs.versi.outputs.sha }}
+        run: gh release create "v$VERSI" -R "$GITHUB_REPOSITORY" --target "$SHA" --title "v$VERSI" --generate-notes
